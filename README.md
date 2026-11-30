@@ -16,3 +16,15 @@ python3 tah_model_compare.py
 ```
 
 Pump geometry, losses, the axial-shift gain and the suction model are placeholders, marked `PLACEHOLDER` in the code, until measured pump maps are available.
+
+## Website
+
+`docs/` is a static site with no build step: an overview, the 20 scored ideas, references, and a browser
+simulator that runs a JavaScript port of `cardianova_0d.py` (`docs/assets/model.js`).
+
+```bash
+python3 -m http.server -d docs 8000      # preview at http://localhost:8000
+node tools/check_js_model.mjs            # JS model: scenario table and Eq. 71 crossover, to compare with the Python
+```
+
+Hosting: Vercel serves `docs/` as configured in `vercel.json`. GitHub Pages can also serve it from `/docs` on `main`.
