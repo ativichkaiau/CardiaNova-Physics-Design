@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Edit content · CardiaNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="26" height="26">CardiaNova</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Overview</a>
+        <a href="ideas.html">20 ideas</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="pump3d.html">3D pump</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:40px 0 64px">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Edit the site content</h1>
+    <p class="lede" style="max-width:var(--measure);color:var(--muted)">Your changes are saved as a draft in this browser only. To publish, download <code>site.json</code> and commit it to <code>docs/content/</code> on GitHub. Vercel redeploys within a minute.</p>
+
+    <div class="edit-layout">
+      <div class="edit-main">
+        <nav class="edit-jump" aria-label="Sections">
+          <a href="#sec-text">Page text</a><a href="#sec-facts">Key facts</a><a href="#sec-weights">Scoring weights</a><a href="#sec-ideas">Ideas</a><a href="#sec-refs">References</a>
+        </nav>
+
+        <section class="panel edit-section" id="sec-text">
+          <h2>Page text</h2>
+          <label class="field">Home page headline<input type="text" data-path="hero.title"></label>
+          <label class="field">Home page introduction<textarea rows="4" data-path="hero.lede"></textarea></label>
+          <label class="field">Footer line (every page)<textarea rows="2" data-path="footer"></textarea></label>
+        </section>
+
+        <section class="panel edit-section" id="sec-facts">
+          <h2>Key facts</h2>
+          <p class="hint">The three numbers under the home page headline.</p>
+          <div id="facts"></div>
+        </section>
+
+        <section class="panel edit-section" id="sec-weights">
+          <h2>Scoring weights</h2>
+          <p class="hint">How much each criterion counts toward an idea’s score. They are rescaled to add up to 100%, and the top five re-rank as you move them.</p>
+          <div id="weights"></div>
+        </section>
+
+        <section class="panel edit-section" id="sec-ideas">
+          <h2>Ideas</h2>
+          <label class="field">Idea to edit<select id="idea-pick"></select></label>
+          <div class="field-row">
+            <label class="field grow">Title<input type="text" data-ipath="title"></label>
+          </div>
+          <div class="field-row">
+            <label class="field grow">Domain<select data-ipath="domain" id="idea-domain"></select></label>
+            <label class="field">Horizon<select data-ipath="horizon"><option value="Near">Near-term</option><option value="Medium">Medium-term</option><option value="Long">Long-term</option></select></label>
+          </div>
+          <label class="field">One-line pitch (shown in the top five)<input type="text" data-ipath="pitch"></label>
+          <fieldset class="scores">
+            <legend>Scores, 1 to 5</legend>
+            <div id="idea-scores"></div>
+          </fieldset>
+          <label class="field">Clinical problem<textarea rows="3" data-ipath="problem"></textarea></label>
+          <label class="field">How it works<textarea rows="4" data-ipath="how"></textarea></label>
+          <label class="field">What to build and test<textarea rows="3" data-ipath="build"></textarea></label>
+          <label class="field">Sources (reference numbers, separated by commas)<input type="text" data-ipath="refs" inputmode="numeric" placeholder="2, 3, 4"></label>
+          <h3 class="preview-label">Preview</h3>
+          <div class="idea-list" id="idea-preview"></div>
+        </section>
+
+        <section class="panel edit-section" id="sec-refs">
+          <h2>References</h2>
+          <p class="hint">Ideas cite these by number, so references can be added at the end but not reordered. Only the last one can be removed, and only when no idea cites it.</p>
+          <ol class="ref-edit" id="refs"></ol>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" type="button" id="ref-add">Add a reference</button>
+            <button class="btn" type="button" id="ref-remove">Remove the last reference</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="edit-side">
+        <div class="panel">
+          <h2>Draft</h2>
+          <p class="status" id="draft-status" aria-live="polite"></p>
+          <div class="side-actions">
+            <a class="btn btn-primary" href="./?preview=draft" id="preview-link">Preview on the site</a>
+            <button class="btn" type="button" id="download">Download site.json</button>
+            <button class="btn" type="button" id="copy">Copy JSON</button>
+            <label class="btn file-btn">Load a site.json<input type="file" accept="application/json,.json" id="load"></label>
+            <button class="btn" type="button" id="reset">Reset to published</button>
+          </div>
+          <ul class="checks" id="checks"></ul>
+        </div>
+        <div class="panel">
+          <h2>Publish</h2>
+          <ol class="publish-steps">
+            <li>Download <code>site.json</code>.</li>
+            <li><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design/upload/main/docs/content">Upload it to docs/content on GitHub</a>, replacing the old file, and commit.</li>
+            <li>Vercel redeploys. Reload the site to see it live.</li>
+          </ol>
+          <p class="hint">Or <a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design/edit/main/docs/content/site.json">edit the file on GitHub</a> and paste the copied JSON.</p>
+        </div>
+        <div class="panel">
+          <h2>Top five with this draft</h2>
+          <ol class="mini-tower" id="tower"></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-content="footer">CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/editor.js"></script>
+</body>
+</html>

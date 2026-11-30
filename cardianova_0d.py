@@ -35,6 +35,8 @@ LPM = 1000.0 / 60.0          # mL/s in 1 L/min
 WU = 60.0 / 1000.0           # mmHg*s/mL in 1 Wood unit (mmHg*min/L)
 RAD_S_PER_RPM = 2.0 * math.pi / 60.0
 
+W_PER_MMHG_ML_S = PA_PER_MMHG * 1e-6   # hydraulic power: mmHg * mL/s -> W
+
 LAP_CONGESTION = 20.0        # mmHg, rough pulmonary-oedema threshold used for plots and metrics
 RAP_CONGESTION = 15.0        # mmHg, rough systemic venous congestion threshold
 
@@ -109,6 +111,7 @@ class Balance(Enum):
     AXIAL = "Shared rotor + axial self-balancing"
     SPEED = "Independent rotors + LAP feedback"
     SPEED_AS_PRINTED = "Independent rotors + Eq. 71 as printed"
+    PI = "Independent rotors + PI on LAP with suction guard"
 
 
 @dataclass(frozen=True)
@@ -130,6 +133,19 @@ class Device:
     printed_target: float = 0.0       # Eq. 71 setpoint as printed; build() gives it its best case, baseline RAP
     rpm_min: float = 1200.0
     rpm_max: float = 3600.0
+    # PI variant (idea 10): integral action on the LAP error, anti-windup at the speed limits, and a
+    # suction guard that slows the left rotor when the true LAP (read from pump signals, not the LAP
+    # sensor) drops below P_guard, freezing the integrator meanwhile.
+    Ki_rpm_per_mmhg_s: float = 4.0    # PLACEHOLDER, tuned in cardianova_lab.py
+    P_guard: float = 3.0
+    K_guard_rpm_per_mmhg: float = 150.0
+    # Monitoring signals (ideas 8 and 14). PLACEHOLDERS until bench data exist.
+    eta_total: float = 0.30           # hydraulic power / motor power
+    P_fixed_w: float = 2.0            # bearing, electronics and drag at baseline speed
+    deposit_head_loss: float = 0.35   # fraction of left head lost at full deposit
+    deposit_power_w: float = 3.0      # extra drag power at full deposit
+    vib0_um: float = 2.0              # rotor orbit amplitude at baseline speed
+    deposit_vib_um: float = 6.0       # extra orbit from the imbalance of a full deposit
 
 
 def _const(value):
@@ -150,6 +166,7 @@ class Scenario:
     speed_scale: Callable[[float], float] = _const(1.0)       # scales the commanded base speed
     powered: Callable[[float], bool] = _const(True)
     lap_sensor_offset: Callable[[float], float] = _const(0.0)
+    deposit: Callable[[float], float] = _const(0.0)           # left-impeller deposit, 0 (clean) to 1 (full)
     dV_ml: float = 0.0                                        # added to the systemic veins at t = 0
 
 
@@ -157,11 +174,11 @@ class Scenario:
 class Model:
     circ: Circulation
     dev: Device
-    y0: tuple                         # baseline equilibrium: V_sa, V_sv, V_pa, V_pv, rpm_L, rpm_R
+    y0: tuple                         # baseline equilibrium: V_sa, V_sv, V_pa, V_pv, rpm_L, rpm_R, PI integral
 
     def evaluate(self, t: float, y, sc: Scenario) -> tuple[np.ndarray, dict]:
         c, d = self.circ, self.dev
-        V_sa, V_sv, V_pa, V_pv, rpm_L, rpm_R = y
+        V_sa, V_sv, V_pa, V_pv, rpm_L, rpm_R, integ = y
         P_sa = (V_sa - c.V0_sa) / c.C_sa
         P_sv = (V_sv - c.V0_sv) / c.C_sv          # RAP
         P_pa = (V_pa - c.V0_pa) / c.C_pa
@@ -173,7 +190,9 @@ class Model:
         x = 0.0
         if d.balance is Balance.AXIAL:
             x = min(d.x_max_mm, max(-d.x_max_mm, d.G_x_mm_per_mmhg * (P_pv - P_sv - d.dP_atrial0)))
-        Q_L = d.left.flow(P_sa - P_pv, rpm_L, c.R_cannula + c.suction_resistance(P_pv))
+        dep = sc.deposit(t)
+        Q_L = d.left.flow(P_sa - P_pv, rpm_L, c.R_cannula + c.suction_resistance(P_pv),
+                          1.0 - d.deposit_head_loss * dep)
         Q_R = d.right.flow(P_pa - P_sv, rpm_R, c.R_cannula + c.suction_resistance(P_sv),
                            1.0 - d.kappa_per_mm * x)
 
@@ -183,9 +202,17 @@ class Model:
                 cmd_L += d.K_bal_rpm_per_mmhg * (P_pv + sc.lap_sensor_offset(t) - d.lap_target)
             elif d.balance is Balance.SPEED_AS_PRINTED:  # Eq. 71 verbatim: RAP drives the left speed
                 cmd_L += d.K_bal_rpm_per_mmhg * (P_sv - d.printed_target)
+            d_integ = 0.0
+            if d.balance is Balance.PI:
+                err = P_pv + sc.lap_sensor_offset(t) - d.lap_target
+                cmd_L += (d.K_bal_rpm_per_mmhg * err + d.Ki_rpm_per_mmhg_s * integ
+                          - d.K_guard_rpm_per_mmhg * max(0.0, d.P_guard - P_pv))
+                saturated = (cmd_L > d.rpm_max and err > 0) or (cmd_L < d.rpm_min and err < 0)
+                d_integ = 0.0 if saturated or P_pv < d.P_guard else err
             cmd_L = min(d.rpm_max, max(d.rpm_min, cmd_L))
         else:
             cmd_L = cmd_R = 0.0
+            d_integ = 0.0
 
         dy = np.array([
             Q_L - Q_sys - Q_br,
@@ -194,9 +221,17 @@ class Model:
             Q_pul + Q_br - Q_L,
             (cmd_L - rpm_L) / d.tau_speed_s,
             (cmd_R - rpm_R) / d.tau_speed_s,
+            d_integ,
         ])
+        if sc.powered(t):
+            hyd = max(0.0, (P_sa - P_pv) * Q_L) + max(0.0, (P_pa - P_sv) * Q_R)
+            speed2 = ((rpm_L / d.rpm0) ** 2 + (rpm_R / d.rpm0) ** 2) / 2
+            power = hyd * W_PER_MMHG_ML_S / d.eta_total + d.P_fixed_w * speed2 + d.deposit_power_w * dep
+            vib = (d.vib0_um + d.deposit_vib_um * dep) * (rpm_L / d.rpm0) ** 2
+        else:
+            power = vib = 0.0
         obs = dict(MAP=P_sa, RAP=P_sv, PAP=P_pa, LAP=P_pv, CO=Q_sys / LPM, Q_L=Q_L / LPM,
-                   Q_R=Q_R / LPM, x_mm=x, rpm_L=rpm_L, rpm_R=rpm_R)
+                   Q_R=Q_R / LPM, x_mm=x, rpm_L=rpm_L, rpm_R=rpm_R, power_W=power, vib_um=vib)
         return dy, obs
 
     def simulate(self, sc: Scenario, dt: float = 0.25, max_step: float = 0.5) -> dict[str, np.ndarray]:
@@ -248,7 +283,7 @@ def build(balance: Balance, circ: Circulation = Circulation(), left: Impeller = 
     dev = Device(left, right, rpm0=w / RAD_S_PER_RPM, balance=balance, kappa_per_mm=kappa,
                  dP_atrial0=lap - rap, lap_target=lap, printed_target=rap, **device_kw)
     y0 = (circ.V0_sa + circ.C_sa * map_, circ.V0_sv + circ.C_sv * rap, circ.V0_pa + circ.C_pa * pap,
-          circ.V0_pv + circ.C_pv * lap, dev.rpm0, dev.rpm0)
+          circ.V0_pv + circ.C_pv * lap, dev.rpm0, dev.rpm0, 0.0)
     return Model(circ, dev, y0)
 
 
@@ -257,8 +292,10 @@ def growth_rate(model: Model) -> float:
 
     V_sv is eliminated through volume conservation, which would otherwise add a spurious zero mode.
     The right rotor speed is held: it is open-loop here, so its own lag (-1/tau) is not a balance mode.
+    For the PI strategy the integrator state is included.
     """
-    sc, y0, idx = Scenario("baseline"), np.array(model.y0, dtype=float), [0, 2, 3, 4]
+    sc, y0 = Scenario("baseline"), np.array(model.y0, dtype=float)
+    idx = [0, 2, 3, 4] + ([6] if model.dev.balance is Balance.PI else [])
 
     def f(z):
         y = y0.copy()

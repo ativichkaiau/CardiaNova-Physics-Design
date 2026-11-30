@@ -29,8 +29,8 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Two pumps. One rotor. Zero room for imbalance.</h1>
-          <p class="lede">CardiaNova is a student concept for a magnetically levitated total artificial heart that replaces both ventricles. The live panel runs the team’s circulation model in your browser. Pick a disturbance and watch how each control strategy keeps the left and right sides equal.</p>
+          <h1 data-content="hero.title">Two pumps. One rotor. Zero room for imbalance.</h1>
+          <p class="lede" data-content="hero.lede">CardiaNova is a student concept for a magnetically levitated total artificial heart that replaces both ventricles. The live panel runs the team’s circulation model in your browser. Pick a disturbance and watch how each control strategy keeps the left and right sides equal.</p>
           <div class="actions">
             <a class="btn btn-primary" href="simulator.html">Open the full simulator</a>
             <a class="btn" href="ideas.html">Browse the 20 ideas</a>
@@ -83,7 +83,7 @@
           <h2>Why balance is the hard part</h2>
           <p>A native heart balances its two sides automatically. A rotary total artificial heart has to be engineered to do it, and CardiaNova spins both impellers on one rotor.</p>
         </div>
-        <div class="facts">
+        <div class="facts" id="facts">
           <div class="fact">
             <div class="big">4<small>mmHg per minute</small></div>
             <p>How fast left atrial pressure climbs when the left side under-pumps the right by just 0.1 L/min, given the model’s pulmonary venous compliance of 25 mL/mmHg. Lungs flood in minutes, not hours.</p>
@@ -196,30 +196,28 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
-      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+      <p data-content="footer">CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a><a href="edit.html" class="footer-edit">Edit content</a></p>
     </div>
   </footer>
 
   <script type="module">
     import { Balance, SCENARIOS, LAP_CONGESTION, T0, build, simulate } from './assets/model.js';
     import { lineChart } from './assets/chart.js';
-    import { IDEAS } from './assets/ideas.js';
+    import { IDEAS, CONTENT, applyContent } from './assets/ideas.js';
+    applyContent();
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    if (Array.isArray(CONTENT.facts) && CONTENT.facts.length) {
+      document.getElementById('facts').innerHTML = CONTENT.facts.map((f) => `
+        <div class="fact"><div class="big">${esc(f.value)}<small>${esc(f.unit)}</small></div><p>${esc(f.text)}</p></div>`).join('');
+    }
 
     // ---- timing tower
-    const PITCH = {
-      9: 'The magnetic bearing doubles as a pressure gauge, so no implanted sensors are needed.',
-      6: 'Every design change must pass CFD, a blood loop and an animal study before release.',
-      16: 'The team’s Python model, fitted to each patient and updated every day.',
-      10: 'Fixes Eq. 71 and adds integral action, so LAP returns to target instead of drifting.',
-      14: 'The pump’s own signals warn of a clot days before symptoms appear.',
-      11: 'No single failure stops the rotor.',
-    };
     const top = [...IDEAS].sort((a, b) => b.weighted - a.weighted).slice(0, 5);
     document.getElementById('tower').innerHTML = top.map((idea, i) => `
       <li>
         <span class="pos">P${i + 1}</span>
-        <span class="who">Idea ${idea.n}: ${idea.title}<small>${PITCH[idea.n]}</small></span>
+        <span class="who">Idea ${idea.n}: ${esc(idea.title)}<small>${esc(idea.pitch || '')}</small></span>
         <span class="score">${idea.weighted.toFixed(2)}</span>
         <span class="gap">${i === 0 ? 'Leader' : '+' + (top[0].weighted - idea.weighted).toFixed(2)}</span>
       </li>`).join('');

@@ -325,7 +325,7 @@ $('speed').addEventListener('change', (e) => { state.speed = +e.target.value; })
 scSel.addEventListener('change', () => { state.scenario = scSel.value; recompute(); setPlaying(true); });
 $('balance').addEventListener('change', (e) => {
   state.balance = e.target.value;
-  $('balance-note').hidden = !(state.balance === 'speed' || state.balance === 'printed');
+  $('balance-note').hidden = !['speed', 'printed', 'pi'].includes(state.balance);
   recompute();
   setPlaying(true);
 });
