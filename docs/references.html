@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>References · CardiaNova</title>
+  <meta name="description" content="Sources, caveats and credits for the CardiaNova total artificial heart concept.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="26" height="26">CardiaNova</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Overview</a>
+        <a href="ideas.html">20 ideas</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="references.html" aria-current="page">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:40px 0 64px">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">References and caveats</h1>
+
+    <h2 style="font-size:1.4rem;margin-top:32px">Read this before quoting a number</h2>
+    <ul class="caveats">
+      <li>CardiaNova is a student design concept. It has not been built, tested in blood or implanted, and nothing here is medical advice.</li>
+      <li>The circulation model’s pump geometry, losses, axial-shift gain and suction model are placeholders, marked <code>PLACEHOLDER</code> in <a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design/blob/main/cardianova_0d.py">cardianova_0d.py</a>. Trends are meaningful; absolute values are not yet.</li>
+      <li>The in-browser simulator is a port of that Python model. <code>tools/check_js_model.mjs</code> reproduces the Python scenario table and the 163 rpm/mmHg stability crossover.</li>
+      <li>Idea scores are the team’s judgement on a 1–5 scale, not measured data.</li>
+      <li>Much of the clinical evidence comes from left ventricular assist devices, not total artificial hearts.</li>
+    </ul>
+
+    <h2 style="font-size:1.4rem;margin-top:40px">Sources</h2>
+    <p class="note">Numbered as in the CardiaNova report. Idea cards link here.</p>
+    <ol class="refs" id="refs"></ol>
+
+    <h2 style="font-size:1.4rem;margin-top:40px">Credits</h2>
+    <p>Site and model port by Ativich Vichittragoonthavon for the CardiaNova student team.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { REFERENCES } from './assets/ideas.js';
+    const linkify = (s) => s.replace(/https?:\/\/\S+/g, (u) => `<a href="${u}">${u.replace(/^https?:\/\//, '').slice(0, 48)}…</a>`);
+    document.getElementById('refs').innerHTML = REFERENCES.map((r, i) => `<li id="ref-${i + 1}">${linkify(r)}</li>`).join('');
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  </script>
+</body>
+</html>

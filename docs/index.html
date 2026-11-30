@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardiaNova · Two-chamber total artificial heart</title>
+  <meta name="description" content="CardiaNova is a student concept for a magnetically levitated, two-chamber total artificial heart, with a live circulation model you can run in the browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="26" height="26">CardiaNova</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Overview</a>
+        <a href="ideas.html">20 ideas</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Two pumps. One rotor. Zero room for imbalance.</h1>
+          <p class="lede">CardiaNova is a student concept for a magnetically levitated total artificial heart that replaces both ventricles. The live panel runs the team’s circulation model in your browser. Pick a disturbance and watch how each control strategy keeps the left and right sides equal.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="simulator.html">Open the full simulator</a>
+            <a class="btn" href="ideas.html">Browse the 20 ideas</a>
+          </div>
+        </div>
+
+        <div class="telemetry" id="hero-telemetry">
+          <div class="telemetry-head">
+            <h2 id="hero-title">Live model</h2>
+            <p>Disturbance at 60 s of a 6-minute run</p>
+          </div>
+          <div class="readouts" aria-live="polite">
+            <div class="readout" id="ro-lap"><span class="label">Left atrium</span><span class="value">–</span><span class="unit">mmHg</span></div>
+            <div class="readout" id="ro-rap"><span class="label">Right atrium</span><span class="value">–</span><span class="unit">mmHg</span></div>
+            <div class="readout" id="ro-co"><span class="label">Systemic flow</span><span class="value">–</span><span class="unit">L/min</span></div>
+            <div class="readout" id="ro-rpm"><span class="label">Left rotor</span><span class="value">–</span><span class="unit">rpm</span></div>
+          </div>
+          <div id="hero-chart-p"></div>
+          <div id="hero-chart-q"></div>
+          <div class="legend">
+            <span><i style="background:var(--left)"></i>Left atrial pressure</span>
+            <span><i style="background:var(--right)"></i>Right atrial pressure</span>
+            <span><i style="background:var(--flow)"></i>Systemic flow</span>
+          </div>
+          <div class="control-row">
+            <span>Disturbance</span>
+            <div class="segmented" id="hero-scenario" role="group" aria-label="Disturbance">
+              <button type="button" data-id="svr" aria-pressed="true">SVR ×1.6</button>
+              <button type="button" data-id="pvr" aria-pressed="false">PVR ×3</button>
+              <button type="button" data-id="bleed" aria-pressed="false">500 mL bleed</button>
+              <button type="button" data-id="power" aria-pressed="false">20 s power loss</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <span>Control</span>
+            <div class="segmented" id="hero-balance" role="group" aria-label="Control strategy">
+              <button type="button" data-id="none" aria-pressed="false">Fixed speed</button>
+              <button type="button" data-id="axial" aria-pressed="false">Axial shift</button>
+              <button type="button" data-id="speed" aria-pressed="true">LAP feedback</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Why balance is the hard part</h2>
+          <p>A native heart balances its two sides automatically. A rotary total artificial heart has to be engineered to do it, and CardiaNova spins both impellers on one rotor.</p>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <div class="big">4<small>mmHg per minute</small></div>
+            <p>How fast left atrial pressure climbs when the left side under-pumps the right by just 0.1 L/min, given the model’s pulmonary venous compliance of 25 mL/mmHg. Lungs flood in minutes, not hours.</p>
+          </div>
+          <div class="fact">
+            <div class="big">163<small>rpm per mmHg</small></div>
+            <p>The gain above which Eq. 71, as printed in the design report, makes the balance loop unstable. It feeds back on right atrial pressure instead of left. The <a href="simulator.html#stability">simulator</a> reproduces the crossover.</p>
+          </div>
+          <div class="fact">
+            <div class="big">20 : 12.5<small>mm</small></div>
+            <p>Left and right impeller radii. One rotor turns both at 2435 rpm, so the right impeller is shrunk until both sides deliver 5 L/min against very different loads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>TwinBalance: the combined innovation</h2>
+          <p>The five top-scoring ideas fit together as one system. The rotor senses the imbalance, the controller corrects it within seconds, and a patient-specific digital twin re-tunes that controller every day. A design gate and a fail-safe layer sit underneath both loops.</p>
+        </div>
+        <div class="loops">
+          <div class="loop">
+            <h3>Implant loop: milliseconds to seconds</h3>
+            <div class="node"><strong>Maglev rotor and bearing</strong><span>Measures axial position, bearing current, motor power and speed</span></div>
+            <div class="node core"><strong>Observer (idea 9)</strong><span>Estimates left and right flow, and LAP minus RAP, from the pump maps</span></div>
+            <div class="node"><strong>Controller (idea 10)</strong><span>Fast: axial shift within ±0.5 mm. Slow: PI speed loop with a suction guard</span></div>
+          </div>
+          <div class="bridge" aria-hidden="true"><span>data</span><span>gains</span></div>
+          <div class="loop">
+            <h3>Care loop: hours to days</h3>
+            <div class="node"><strong>Telemetry (idea 14)</strong><span>Logs signals, learns each patient’s baseline, raises alerts</span></div>
+            <div class="node"><strong>Digital twin (idea 16)</strong><span>Fits resistances, compliances and volume daily, answers what-if questions</span></div>
+            <div class="node"><strong>Clinician dashboard</strong><span>Reviews alerts and the twin’s advice, approves new targets and gains</span></div>
+          </div>
+        </div>
+        <div class="floor">
+          <div><strong>Hemocompatibility design gate (idea 6).</strong> <span>Every rotor, housing or firmware change passes CFD, blood-loop and animal gates before release.</span></div>
+          <div><strong>Fail-operational safety layer (idea 11).</strong> <span>Redundant windings, ride-through power, a minimum anti-backflow speed and touchdown pads if levitation fails.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>The top five, as a timing tower</h2>
+          <p>All 20 ideas were scored from 1 to 5 on clinical impact (30%), engineering feasibility (20%), novelty (20%), evidence (15%) and business value (15%). The gap column is the distance to the leader.</p>
+        </div>
+        <ol class="tower" id="tower"></ol>
+        <p class="note" style="margin-top:12px">Scores are the team’s judgement, not measured data. <a href="ideas.html">See every idea and its score breakdown.</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Roadmap: four phases, three gates</h2>
+          <p>Each gate is a number already stated in the report, so pass or fail is objective. Only the first phase falls inside this term.</p>
+        </div>
+        <ol class="roadmap">
+          <li class="now">
+            <div class="phase"><strong>Now: this term</strong><span>Simulation and paperwork</span></div>
+            <div>
+              <ul>
+                <li>PI controller and suction guard, with an eigenvalue table (idea 10)</li>
+                <li>Axial-force observer error map (idea 9) and twin parameter recovery (idea 16)</li>
+                <li>Gate checklist (idea 6), first FMEA (idea 11), synthetic alert tests (idea 14)</li>
+              </ul>
+              <p class="gate"><b>Gate A</b> All eigenvalues negative, observer error under 2 mmHg, and LAP back within ±2 mmHg in under 60 s.</p>
+            </div>
+          </li>
+          <li>
+            <div class="phase"><strong>Next: bench</strong><span>Mock loop and prototypes</span></div>
+            <div>
+              <ul>
+                <li>Mock-loop balance under SVR and PVR sweeps with real atrial transducers</li>
+                <li>Bearing tests with 5–50 mg deposits (idea 8) and connector leak tests (idea 2)</li>
+                <li>Dye washout of both impeller gaps, with and without the pulse (idea 7)</li>
+              </ul>
+              <p class="gate"><b>Gate B</b> Balance within ±10 mmHg across perturbations, gap at least 1.0 mm, residence time under 600 ms.</p>
+            </div>
+          </li>
+          <li>
+            <div class="phase"><strong>Then: blood and animal</strong><span>Hemocompatibility proof</span></div>
+            <div>
+              <ul>
+                <li>6-hour ASTM F1841 blood loop at the nominal and worst-case points</li>
+                <li>30-day calf implant with explant inspection of the hidden gaps</li>
+                <li>ISO 14708-5 type tests and an IEC 62304 software file</li>
+              </ul>
+              <p class="gate"><b>Gate C</b> NIH under 0.01 g/100 L (target 0.004), vWF multimer loss under 10%, no gap thrombus at explant.</p>
+            </div>
+          </li>
+          <li>
+            <div class="phase"><strong>Later: first in human</strong><span>Regulatory and clinical</span></div>
+            <div>
+              <ul>
+                <li>FDA early feasibility study in bridge-to-transplant patients</li>
+                <li>Breakthrough Device request, the route BiVACOR took in 2025</li>
+                <li>Monitoring and twin claims start as a display for clinician review</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { Balance, SCENARIOS, LAP_CONGESTION, T0, build, simulate } from './assets/model.js';
+    import { lineChart } from './assets/chart.js';
+    import { IDEAS } from './assets/ideas.js';
+
+    // ---- timing tower
+    const PITCH = {
+      9: 'The magnetic bearing doubles as a pressure gauge, so no implanted sensors are needed.',
+      6: 'Every design change must pass CFD, a blood loop and an animal study before release.',
+      16: 'The team’s Python model, fitted to each patient and updated every day.',
+      10: 'Fixes Eq. 71 and adds integral action, so LAP returns to target instead of drifting.',
+      14: 'The pump’s own signals warn of a clot days before symptoms appear.',
+      11: 'No single failure stops the rotor.',
+    };
+    const top = [...IDEAS].sort((a, b) => b.weighted - a.weighted).slice(0, 5);
+    document.getElementById('tower').innerHTML = top.map((idea, i) => `
+      <li>
+        <span class="pos">P${i + 1}</span>
+        <span class="who">Idea ${idea.n}: ${idea.title}<small>${PITCH[idea.n]}</small></span>
+        <span class="score">${idea.weighted.toFixed(2)}</span>
+        <span class="gap">${i === 0 ? 'Leader' : '+' + (top[0].weighted - idea.weighted).toFixed(2)}</span>
+      </li>`).join('');
+
+    // ---- live model
+    const state = { scenario: 'svr', balance: 'speed' };
+    const models = {};
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+
+    const stateLAP = (v) => (v > LAP_CONGESTION || v < 1 ? 'bad' : v > 15 || v < 4 ? 'warn' : 'good');
+    const stateRAP = (v) => (v > 15 || v < 1 ? 'bad' : v > 12 || v < 2 ? 'warn' : 'good');
+    const stateCO = (v) => (v < 2.5 ? 'bad' : v < 4 ? 'warn' : 'good');
+    function setReadout(id, value, digits, st) {
+      const el = document.getElementById(id);
+      el.querySelector('.value').textContent = value.toFixed(digits);
+      if (st) el.dataset.state = st; else delete el.dataset.state;
+    }
+
+    function draw(r, upTo) {
+      lineChart(document.getElementById('hero-chart-p'), {
+        title: 'Atrial pressures', unit: 'mmHg', xMax: 360, yMin: 0, yMax: 25, height: 170, upTo,
+        series: [{ x: r.t, y: r.LAP, color: 'var(--left)' }, { x: r.t, y: r.RAP, color: 'var(--right)' }],
+        limits: [{ y: LAP_CONGESTION, label: 'congestion', color: 'var(--bad)' }, { y: 1, label: 'suction', color: 'var(--warn)' }],
+        events: [{ x: T0, label: 'disturbance' }],
+      });
+      lineChart(document.getElementById('hero-chart-q'), {
+        title: 'Systemic flow', unit: 'L/min', xMax: 360, yMin: 0, yMax: 7, height: 120, upTo, xLabel: 'Time (s)',
+        series: [{ x: r.t, y: r.CO, color: 'var(--flow)' }],
+        events: [{ x: T0 }],
+      });
+      let i = 0;
+      while (i + 1 < r.t.length && r.t[i + 1] <= upTo) i++;
+      setReadout('ro-lap', r.LAP[i], 1, stateLAP(r.LAP[i]));
+      setReadout('ro-rap', r.RAP[i], 1, stateRAP(r.RAP[i]));
+      setReadout('ro-co', r.CO[i], 2, stateCO(r.CO[i]));
+      setReadout('ro-rpm', r.rpm_L[i], 0);
+    }
+
+    function run() {
+      cancelAnimationFrame(raf);
+      const sc = SCENARIOS.find((s) => s.id === state.scenario);
+      models[state.balance] ||= build(state.balance);
+      const r = simulate(models[state.balance], sc);
+      document.getElementById('hero-title').textContent = `Live model: ${sc.name.split(': ')[1]}`;
+      if (reduced) { draw(r, 360); return; }
+      const start = performance.now(), dur = 4200;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        draw(r, 360 * p);
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    function bindGroup(id, key) {
+      const group = document.getElementById(id);
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        state[key] = btn.dataset.id;
+        group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        run();
+      });
+    }
+    bindGroup('hero-scenario', 'scenario');
+    bindGroup('hero-balance', 'balance');
+    run();
+  </script>
+</body>
+</html>
