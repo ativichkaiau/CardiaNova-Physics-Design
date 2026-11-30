@@ -27,4 +27,8 @@ python3 -m http.server -d docs 8000      # preview at http://localhost:8000
 node tools/check_js_model.mjs            # JS model: scenario table and Eq. 71 crossover, to compare with the Python
 ```
 
+`docs/pump3d.html` is a 3D cutaway of the rotor driven by the same model. Its script is bundled from
+`site-src/pump3d.js` with Three.js; after editing it, run `npm install && npm run build:3d` and commit
+`docs/assets/pump3d.bundle.js`.
+
 Hosting: Vercel serves `docs/` as configured in `vercel.json`. GitHub Pages can also serve it from `/docs` on `main`.

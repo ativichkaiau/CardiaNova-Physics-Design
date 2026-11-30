@@ -1,0 +1,14 @@
+{
+  "name": "cardianova-site",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling for the CardiaNova website. The site itself is static and lives in docs/.",
+  "scripts": {
+    "build:3d": "esbuild site-src/pump3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=docs/assets/pump3d.bundle.js",
+    "check:model": "node tools/check_js_model.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}
