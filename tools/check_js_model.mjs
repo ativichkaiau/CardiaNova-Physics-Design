@@ -35,3 +35,40 @@ for (let i = 1; i < gains.length; i++) {
   }
 }
 console.log(`\nno-control rate ${printed[0].toFixed(3)} 1/s; Eq. 71 as printed unstable above ${kCrit.toFixed(0)} rpm/mmHg; corrected worst ${Math.max(...corrected).toFixed(3)} 1/s`);
+
+// ---- lab experiments. With --compare <file>, check them against `python cardianova_lab.py --json`.
+const lab = await import('../docs/assets/lab.js');
+const { SCENARIOS: SC } = await import('../docs/assets/model.js');
+const res = { pi: {}, observer: {}, twin: {}, clot: {} };
+const piModel = build(Balance.PI);
+for (const sc of SC) res.pi[sc.name] = metrics(simulate(piModel, sc), piModel.circ);
+const ax = build(Balance.AXIAL);
+const run = simulate(ax, SC[1], { sampleDt: 0.1 });
+const ob = lab.observer(run, ax.dev.dP_atrial0);
+const obCal = lab.observer(run, ax.dev.dP_atrial0, { recalT: 180 });
+res.observer = { rms: ob.rms, max_abs: ob.max_abs, rms_recal: obCal.rms, within2_recal: obCal.within2 };
+const tw = lab.fitTwin();
+res.twin = { fit: tw.fit, iters: tw.history.length - 1, measured: tw.measured, clipped: tw.clipped };
+for (const [name, b] of [['NONE', 'none'], ['AXIAL', 'axial'], ['SPEED', 'speed'], ['PI', 'pi']]) {
+  const c = lab.clotRun(b);
+  res.clot[name] = { t_power: c.t_power, t_vib: c.t_vib, t_low: c.t_low };
+}
+console.log('\nlab:', JSON.stringify({ observer: res.observer, twin: { fit: res.twin.fit, iters: res.twin.iters }, clot: res.clot }));
+
+const ci = process.argv.indexOf('--compare');
+if (ci > 0) {
+  const fs = await import('node:fs');
+  const py = JSON.parse(fs.readFileSync(process.argv[ci + 1], 'utf8'));
+  const bad = [];
+  const near = (a, b, tol, what) => {
+    if (a == null || b == null) { if (a !== b) bad.push(`${what}: js ${a} vs py ${b}`); return; }
+    if (Math.abs(a - b) > tol) bad.push(`${what}: js ${a.toFixed(3)} vs py ${b}`);
+  };
+  for (const [name, m] of Object.entries(py.pi)) for (const k of Object.keys(m)) near(res.pi[name][k], m[k], 0.1 + (k === 'suction_s' ? 0.5 : 0), `PI ${name} ${k}`);
+  for (const k of Object.keys(py.observer)) near(res.observer[k], py.observer[k], 0.02, `observer ${k}`);
+  for (const k of ['svr', 'pvr']) near(res.twin.fit[k], py.twin.fit[k], 0.005, `twin ${k}`);
+  near(res.twin.fit.dV, py.twin.fit.dV, 0.5, 'twin dV');
+  for (const [name, c] of Object.entries(py.clot)) for (const k of Object.keys(c)) near(res.clot[name][k], c[k], 1.0, `clot ${name} ${k}`);
+  console.log(bad.length ? `MISMATCH\n  ${bad.join('\n  ')}` : 'lab results match Python within tolerance');
+  if (bad.length) process.exitCode = 1;
+}

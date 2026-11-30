@@ -7,6 +7,7 @@ export const PA_PER_MMHG = 133.322;
 export const LPM = 1000.0 / 60.0;          // mL/s in 1 L/min
 export const WU = 60.0 / 1000.0;           // mmHg*s/mL in 1 Wood unit
 export const RAD_S_PER_RPM = (2.0 * Math.PI) / 60.0;
+export const W_PER_MMHG_ML_S = PA_PER_MMHG * 1e-6;
 export const LAP_CONGESTION = 20.0;
 export const RAP_CONGESTION = 15.0;
 export const T0 = 60.0;
@@ -16,6 +17,7 @@ export const Balance = Object.freeze({
   AXIAL: 'axial',
   SPEED: 'speed',
   SPEED_AS_PRINTED: 'printed',
+  PI: 'pi',
 });
 
 export const BALANCE_LABEL = {
@@ -23,6 +25,7 @@ export const BALANCE_LABEL = {
   axial: 'Shared rotor + axial shift',
   speed: 'LAP feedback (corrected Eq. 71)',
   printed: 'Eq. 71 as printed',
+  pi: 'PI + suction guard (idea 10)',
 };
 
 export function impeller(overrides = {}) {
@@ -88,11 +91,14 @@ export function build(balance, opts = {}) {
     tau_speed_s: 2.0, G_x_mm_per_mmhg: 0.10, x_max_mm: 0.5,
     kappa_per_mm: kappa, dP_atrial0: lap - rap,
     K_bal_rpm_per_mmhg: 40.0, lap_target: lap, printed_target: rap,
-    rpm_min: 1200.0, rpm_max: 3600.0, ...opts.device,
+    rpm_min: 1200.0, rpm_max: 3600.0,
+    Ki_rpm_per_mmhg_s: 4.0, P_guard: 3.0, K_guard_rpm_per_mmhg: 150.0,
+    eta_total: 0.30, P_fixed_w: 2.0, deposit_head_loss: 0.35, deposit_power_w: 3.0,
+    vib0_um: 2.0, deposit_vib_um: 6.0, ...opts.device,
   };
   const y0 = [
     circ.V0_sa + circ.C_sa * map, circ.V0_sv + circ.C_sv * rap, circ.V0_pa + circ.C_pa * pap,
-    circ.V0_pv + circ.C_pv * lap, dev.rpm0, dev.rpm0,
+    circ.V0_pv + circ.C_pv * lap, dev.rpm0, dev.rpm0, 0.0,
   ];
   return { circ, dev, y0 };
 }
@@ -103,7 +109,7 @@ const one = () => 1.0, zero = () => 0.0, on = () => true;
 export function scenario(s) {
   return {
     name: 'baseline', t_end: 360.0, svr_scale: one, pvr_scale: one, bleed_ml_s: zero,
-    speed_scale: one, powered: on, lap_sensor_offset: zero, dV_ml: 0.0, ...s,
+    speed_scale: one, powered: on, lap_sensor_offset: zero, deposit: zero, dV_ml: 0.0, ...s,
   };
 }
 
@@ -121,7 +127,7 @@ export const SCENARIOS = [
 
 export function evaluate(model, t, y, sc) {
   const c = model.circ, d = model.dev;
-  const [V_sa, V_sv, V_pa, V_pv, rpmL, rpmR] = y;
+  const [V_sa, V_sv, V_pa, V_pv, rpmL, rpmR, integ] = y;
   const P_sa = (V_sa - c.V0_sa) / c.C_sa;
   const P_sv = (V_sv - c.V0_sv) / c.C_sv;   // RAP
   const P_pa = (V_pa - c.V0_pa) / c.C_pa;
@@ -134,16 +140,23 @@ export function evaluate(model, t, y, sc) {
   if (d.balance === Balance.AXIAL) {
     x = Math.min(d.x_max_mm, Math.max(-d.x_max_mm, d.G_x_mm_per_mmhg * (P_pv - P_sv - d.dP_atrial0)));
   }
-  const Q_L = pumpFlow(d.left, P_sa - P_pv, rpmL, c.R_cannula + suctionR(c, P_pv));
+  const dep = sc.deposit(t);
+  const Q_L = pumpFlow(d.left, P_sa - P_pv, rpmL, c.R_cannula + suctionR(c, P_pv), 1.0 - d.deposit_head_loss * dep);
   const Q_R = pumpFlow(d.right, P_pa - P_sv, rpmR, c.R_cannula + suctionR(c, P_sv), 1.0 - d.kappa_per_mm * x);
 
-  let cmdL, cmdR;
+  let cmdL, cmdR, dInteg = 0.0;
   if (sc.powered(t)) {
     cmdL = cmdR = d.rpm0 * sc.speed_scale(t);
     if (d.balance === Balance.SPEED) {
       cmdL += d.K_bal_rpm_per_mmhg * (P_pv + sc.lap_sensor_offset(t) - d.lap_target);
     } else if (d.balance === Balance.SPEED_AS_PRINTED) {
       cmdL += d.K_bal_rpm_per_mmhg * (P_sv - d.printed_target);
+    } else if (d.balance === Balance.PI) {
+      const err = P_pv + sc.lap_sensor_offset(t) - d.lap_target;
+      cmdL += d.K_bal_rpm_per_mmhg * err + d.Ki_rpm_per_mmhg_s * integ
+        - d.K_guard_rpm_per_mmhg * Math.max(0.0, d.P_guard - P_pv);
+      const saturated = (cmdL > d.rpm_max && err > 0) || (cmdL < d.rpm_min && err < 0);
+      dInteg = saturated || P_pv < d.P_guard ? 0.0 : err;
     }
     cmdL = Math.min(d.rpm_max, Math.max(d.rpm_min, cmdL));
   } else {
@@ -157,10 +170,18 @@ export function evaluate(model, t, y, sc) {
     Q_pul + Q_br - Q_L,
     (cmdL - rpmL) / d.tau_speed_s,
     (cmdR - rpmR) / d.tau_speed_s,
+    dInteg,
   ];
+  let power = 0.0, vib = 0.0;
+  if (sc.powered(t)) {
+    const hyd = Math.max(0.0, (P_sa - P_pv) * Q_L) + Math.max(0.0, (P_pa - P_sv) * Q_R);
+    const speed2 = ((rpmL / d.rpm0) ** 2 + (rpmR / d.rpm0) ** 2) / 2;
+    power = (hyd * W_PER_MMHG_ML_S) / d.eta_total + d.P_fixed_w * speed2 + d.deposit_power_w * dep;
+    vib = (d.vib0_um + d.deposit_vib_um * dep) * (rpmL / d.rpm0) ** 2;
+  }
   const obs = {
     MAP: P_sa, RAP: P_sv, PAP: P_pa, LAP: P_pv, CO: Q_sys / LPM,
-    Q_L: Q_L / LPM, Q_R: Q_R / LPM, x_mm: x, rpm_L: rpmL, rpm_R: rpmR,
+    Q_L: Q_L / LPM, Q_R: Q_R / LPM, x_mm: x, rpm_L: rpmL, rpm_R: rpmR, power_W: power, vib_um: vib,
   };
   return { dy, obs };
 }
@@ -252,7 +273,7 @@ function polyRoots(c) {
 // Largest real part of the eigenvalues of the dynamics linearised at baseline (1/s); above 0 the balance runs away.
 export function growthRate(model) {
   const sc = scenario({});
-  const idx = [0, 2, 3, 4];
+  const idx = model.dev.balance === Balance.PI ? [0, 2, 3, 4, 6] : [0, 2, 3, 4];
   const f = (z) => {
     const y = model.y0.slice();
     idx.forEach((k, i) => { y[k] = z[i]; });

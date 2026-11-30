@@ -47,14 +47,16 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
-      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+      <p data-content="footer">CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a><a href="edit.html" class="footer-edit">Edit content</a></p>
     </div>
   </footer>
 
   <script type="module">
-    import { REFERENCES } from './assets/ideas.js';
-    const linkify = (s) => s.replace(/https?:\/\/\S+/g, (u) => `<a href="${u}">${u.replace(/^https?:\/\//, '').slice(0, 48)}…</a>`);
+    import { REFERENCES, applyContent } from './assets/ideas.js';
+    applyContent();
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const linkify = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u.replace(/^https?:\/\//, '').slice(0, 48)}…</a>`);
     document.getElementById('refs').innerHTML = REFERENCES.map((r, i) => `<li id="ref-${i + 1}">${linkify(r)}</li>`).join('');
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   </script>

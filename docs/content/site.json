@@ -1,0 +1,515 @@
+{
+  "_about": "All editable text for the CardiaNova site. Edit with docs/edit.html, or directly here, then commit.",
+  "hero": {
+    "title": "Two pumps. One rotor. Zero room for imbalance.",
+    "lede": "CardiaNova is a student concept for a magnetically levitated total artificial heart that replaces both ventricles. The live panel runs the team’s circulation model in your browser. Pick a disturbance and watch how each control strategy keeps the left and right sides equal."
+  },
+  "facts": [
+    {
+      "value": "4",
+      "unit": "mmHg per minute",
+      "text": "How fast left atrial pressure climbs when the left side under-pumps the right by just 0.1 L/min, given the model’s pulmonary venous compliance of 25 mL/mmHg. Lungs flood in minutes, not hours."
+    },
+    {
+      "value": "163",
+      "unit": "rpm per mmHg",
+      "text": "The gain above which Eq. 71, as printed in the design report, makes the balance loop unstable. It feeds back on right atrial pressure instead of left. The simulator reproduces the crossover."
+    },
+    {
+      "value": "20 : 12.5",
+      "unit": "mm",
+      "text": "Left and right impeller radii. One rotor turns both at 2435 rpm, so the right impeller is shrunk until both sides deliver 5 L/min against very different loads."
+    }
+  ],
+  "footer": "CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.",
+  "weights": {
+    "impact": 0.3,
+    "feasibility": 0.2,
+    "novelty": 0.2,
+    "evidence": 0.15,
+    "business": 0.15
+  },
+  "domains": {
+    "A": "Surgery and implantation",
+    "B": "Infection prevention",
+    "C": "Hemocompatibility",
+    "D": "Balance and control",
+    "E": "Power",
+    "F": "Monitoring and digital twin",
+    "G": "Storage and handling",
+    "H": "Palliative care and quality of life"
+  },
+  "ideas": [
+    {
+      "n": 1,
+      "title": "CT-based virtual fit and port-angle planning",
+      "domain": "A",
+      "horizon": "Near",
+      "pitch": "Fit the device to each patient’s CT before surgery, and plan every graft length.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 5,
+        "novelty": 2,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Body-size rules exclude smaller adults, and when the BiVACOR model was test-fitted in 10 transplant recipients the pulmonary artery sat a mean 4.2 cm from its port.",
+      "how": "Place the device CAD model in the patient’s segmented chest CT. Measure sternum and hilum clearance, port-to-vessel distance and angle, and compression of the IVC and pulmonary veins. Output a fit verdict plus a graft cut list.",
+      "build": "A 3D Slicer + Python pipeline validated on 20–30 anonymised CTs, using the same metrics as the BiVACOR fitting study.",
+      "refs": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Click-lock quick-connect cuffs with seating check",
+      "domain": "A",
+      "horizon": "Near",
+      "pitch": "Connectors that click only when fully seated, keyed so left and right cannot be swapped.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 4,
+        "novelty": 3,
+        "evidence": 3,
+        "business": 4
+      },
+      "problem": "Bleeding needing reoperation ran at 3.45 events per 100 patient-months in 100 SynCardia bridge patients, and a half-seated connector cannot be inspected once the chest is closed.",
+      "how": "Cuffs and grafts are sewn and pressure-tested before the device goes in. The device then pushes onto four keyed connectors that lock only when coaxial, with a radiopaque marker on each lock.",
+      "build": "Resin prototypes tested for pull-out force, leak at 1.5× MAP, the off-axis angle at which the lock refuses, and left-right misconnection keys.",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Transplant-ready re-entry package",
+      "domain": "A",
+      "horizon": "Near",
+      "pitch": "Plan the explant at implant: a wrap, a map and matched release tools.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 5,
+        "novelty": 2,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Redo sternotomy after months of support risks injuring the outflow grafts and lengthens donor-heart ischaemic time.",
+      "how": "An ePTFE wrap around the device and grafts, a recorded under-sternum map of graft positions, and matched explant tools that release the connectors without cutting.",
+      "build": "A smooth anterior housing face, a minimum 1 cm gap between grafts and the sternal edge checked in the virtual fit, and a timed explant on a model.",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Silicone-skin-interface driveline with anchor",
+      "domain": "B",
+      "horizon": "Near",
+      "pitch": "Only smooth silicone crosses the skin, and an anchor takes the tugs.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 5,
+        "novelty": 1,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Driveline infections start where cable movement breaks the skin seal. Keeping the velour under the skin cut infection from 23% to 9% at 1 year in a registry.",
+      "how": "The velour stays fully under the skin and only silicone crosses it. A double tunnel absorbs tugs, a belt anchor takes the pulls, and dressings follow the ISHLT bundle.",
+      "build": "Flex-fatigue testing to 10⁵ cycles, force transmitted to a skin pad under a 50 N jerk, and velour length sized from CT abdominal-wall thickness.",
+      "refs": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Remote exit-site imaging with AI triage",
+      "domain": "B",
+      "horizon": "Medium",
+      "pitch": "A weekly guided phone photo, scored for early signs of infection.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 3,
+        "novelty": 4,
+        "evidence": 2,
+        "business": 4
+      },
+      "problem": "Infection is caught late, and bridge patients sent home lose the daily nurse check they had in hospital.",
+      "how": "A guided weekly photo with a colour card, optional smartphone thermography, a segmentation model tracking redness, and traffic-light alerts to the VAD coordinator.",
+      "build": "A capture app and colour correction first; model training as a research partnership; linked to pump telemetry.",
+      "refs": [
+        12,
+        13
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Hemocompatibility design gate",
+      "domain": "C",
+      "horizon": "Near",
+      "pitch": "Every design change must pass CFD, a blood loop and an animal study before release.",
+      "scores": {
+        "impact": 5,
+        "feasibility": 5,
+        "novelty": 3,
+        "evidence": 5,
+        "business": 3
+      },
+      "problem": "CFD alone cannot certify blood safety. In the FDA interlaboratory study only 1 of 8 hemolysis predictions matched absolute values well.",
+      "how": "Five go/no-go gates: an Eulerian CFD ranking, a Lagrangian worst-path check, a washout check (gap ≥ 1.0 mm, residence < 600 ms), an ASTM F1841 blood loop (NIH < 0.01 g/100 L), then a 30-day calf study.",
+      "build": "A one-page checklist with owners, CFD calibrated on the FDA benchmark pump, and the right impeller tested as hard as the left.",
+      "refs": [
+        14
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Programmable washout pulse",
+      "domain": "C",
+      "horizon": "Medium",
+      "pitch": "A gentle axial and speed pulse that flushes the gaps behind both impellers.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 3,
+        "novelty": 4,
+        "evidence": 3,
+        "business": 3
+      },
+      "problem": "Thrombus forms in stagnant gaps behind impellers, and a single-rotor TAH has two of them.",
+      "how": "A small axial oscillation (about ±0.2 mm) alternately widens the left and right gaps, and a 10–20% speed pulse clears near-wall regions. HeartMate 3’s artificial pulse cut 99% washout from 2.5 to 2.1–2.2 pump volumes.",
+      "build": "Transient CFD with a washout scalar, dye washout in an acrylic model, and a check that the pulse’s extra shear passes gate 2.",
+      "refs": [
+        15,
+        14
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Bearing-signature thrombus detection",
+      "domain": "C",
+      "horizon": "Medium",
+      "pitch": "The magnetic bearing feels a deposit on the rotor before the patient does.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 3,
+        "novelty": 5,
+        "evidence": 2,
+        "business": 4
+      },
+      "problem": "Pump thrombosis is detected late. Power tracking on LVADs gave a median 3.6 days’ warning, and a maglev rotor carries richer signals than power alone.",
+      "how": "Drift in bearing current at constant flow suggests a deposit. A new vibration peak at rotation frequency suggests imbalance. An axial step with a flow drop suggests obstruction or suction.",
+      "build": "Glue 5–50 mg test deposits to the impeller on the mock loop, record the signatures, and pair the alarms with LDH ≥ 2.5× the upper limit of normal.",
+      "refs": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Sensorless balance from the rotor’s axial position",
+      "domain": "D",
+      "horizon": "Medium",
+      "pitch": "The magnetic bearing doubles as a pressure gauge, so no implanted sensors are needed.",
+      "scores": {
+        "impact": 5,
+        "feasibility": 4,
+        "novelty": 5,
+        "evidence": 3,
+        "business": 5
+      },
+      "problem": "Implanted pressure sensors drift, foul and add infection routes, and on a shared rotor speed alone cannot balance two sides.",
+      "how": "The two impellers push the rotor in opposite directions, so the bearing current and the rotor’s displacement act as a force gauge for LAP − RAP. A Kalman filter estimates Q_L, Q_R and LAP − RAP; a fast axial loop corrects up to about ±0.4 L/min, and a slower speed trim handles the rest.",
+      "build": "Add a bearing-force model to cardianova_0d.py, aim for under 2 mmHg estimation error across SVR/PVR sweeps, then validate against real atrial transducers.",
+      "refs": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Stable controller with integral action and a suction guard",
+      "domain": "D",
+      "horizon": "Near",
+      "pitch": "Fixes Eq. 71 and adds integral action, so LAP returns to target instead of drifting.",
+      "scores": {
+        "impact": 5,
+        "feasibility": 5,
+        "novelty": 3,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Eq. 71 as printed feeds back on RAP and goes unstable above 163 rpm/mmHg. The corrected proportional law still leaves LAP at 13.4 mmHg when SVR rises 60%.",
+      "how": "PI feedback on LAP with a gently rising Starling-like target, anti-windup at the 1200 and 3600 rpm limits, a suction guard below 3 mmHg, and gain scheduling.",
+      "build": "Eigenvalues negative across the gain range, and LAP back within ±2 mmHg in under 60 s with no suction for SVR +60%, PVR ×2, a 500 mL bleed and a 20 mmHg sensor offset.",
+      "refs": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Fail-operational safe state",
+      "domain": "D",
+      "horizon": "Medium",
+      "pitch": "No single failure stops the rotor.",
+      "scores": {
+        "impact": 5,
+        "feasibility": 3,
+        "novelty": 3,
+        "evidence": 3,
+        "business": 4
+      },
+      "problem": "A stopped valveless TAH leaks backward. In the model, all pressures collapse towards about 7.2 mmHg in a power loss.",
+      "how": "Redundant windings and drivers, at least 30 s of ride-through energy, a minimum anti-backflow speed hold, wear-resistant touchdown pads, and a distinct alarm for each fault class.",
+      "build": "A fault tree and FMEA under ISO 14971, the minimum anti-backflow speed computed from the model, and a cut-one-winding bench test.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Hybrid wireless power with an implanted battery",
+      "domain": "E",
+      "horizon": "Long",
+      "pitch": "Charge through the skin and go cable-free for hours.",
+      "scores": {
+        "impact": 5,
+        "feasibility": 1,
+        "novelty": 3,
+        "evidence": 3,
+        "business": 5
+      },
+      "problem": "The driveline is the root cause of driveline infection. First human coplanar TET with a rotary pump gave over 6 hours untethered.",
+      "how": "A resonant inductive link charges an implanted Li-ion pack, a low-power radio carries telemetry, and the external unit shows the remaining untethered time.",
+      "build": "Power budget first, a benchtop coil pair across 0–20 mm misalignment and 10–30 mm gap, and a battery sized for 4 h with a 20% margin.",
+      "refs": [
+        26,
+        5
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Thermal-aware power management",
+      "domain": "E",
+      "horizon": "Medium",
+      "pitch": "Every heat source watched, so tissue never warms by more than 2 °C.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 3,
+        "novelty": 2,
+        "evidence": 3,
+        "business": 2
+      },
+      "problem": "All wasted power becomes heat in the patient, and the accepted limit for implant temperature rise is 2 °C.",
+      "how": "Thermistors on the coil, battery and housing. Charging is throttled at +1.5 °C and stopped at +2.0 °C, and stator heat is routed to the tissue side.",
+      "build": "A thermal budget table, finite-element modelling in a perfused tissue phantom, and an agar bench map.",
+      "refs": [
+        27,
+        28
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Pump-as-sensor telemetry with adaptive alerts",
+      "domain": "F",
+      "horizon": "Near",
+      "pitch": "The pump’s own signals warn of a clot days before symptoms appear.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 4,
+        "novelty": 3,
+        "evidence": 5,
+        "business": 5
+      },
+      "problem": "Thrombosis, suction, hypovolaemia and infection change the pump signature days before symptoms. An LVAD power-tracking algorithm had 83.3% sensitivity and 98.9% specificity.",
+      "how": "Minute-level trends plus 1 kHz event buffers, 14 days of per-patient baseline learning, four detectors, and tiered alerts.",
+      "build": "A data dictionary now, detectors tested on synthetic events from the model, and encrypted links with signed firmware.",
+      "refs": [
+        29,
+        17,
+        30
+      ]
+    },
+    {
+      "n": 15,
+      "title": "PA pressure sensor as a calibration anchor",
+      "domain": "F",
+      "horizon": "Medium",
+      "pitch": "A pressure sensor that recalibrates the sensorless estimate every day.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 2,
+        "novelty": 3,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Sensorless estimates drift over weeks, and the right-side pressure window is narrow.",
+      "how": "A battery-free PA sensor gives daily readings, and a persistent bias recalibrates the estimator through the twin. It stays out of the fast loop, so its failure cannot affect control.",
+      "build": "A PA node in the model, and the reduction in estimator drift over 90 simulated days with weekly calibration.",
+      "refs": [
+        31,
+        32
+      ]
+    },
+    {
+      "n": 16,
+      "title": "Patient-specific digital twin",
+      "domain": "F",
+      "horizon": "Near",
+      "pitch": "The team’s Python model, fitted to each patient and updated every day.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 5,
+        "novelty": 5,
+        "evidence": 3,
+        "business": 4
+      },
+      "problem": "Resistances, compliances and blood volume differ between patients and change with surgery, diuretics and infection, so settings are tuned by trial and error.",
+      "how": "cardianova_0d.py initialised from CT and catheter data, re-fitted daily to telemetry, and used for what-if questions and for re-tuning the balance gains.",
+      "build": "An unscented Kalman filter or moving-horizon fit, recovering hidden parameters within 10% on synthetic patients.",
+      "refs": [
+        33
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Implant-sequence procedure pack",
+      "domain": "G",
+      "horizon": "Near",
+      "pitch": "A sterile tray laid out in the order of the operation.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 5,
+        "novelty": 2,
+        "evidence": 2,
+        "business": 3
+      },
+      "problem": "TAH implants are rare, the four connections look alike, and swapping left and right is catastrophic.",
+      "how": "A sterile inner tray laid out in operating order, with four colour- and symbol-coded connection sets, UDI scanning at opening, and a dummy-device training kit.",
+      "build": "Map the procedure with a surgeon and scrub nurse, then usability-test picking errors and time-to-hand.",
+      "refs": [
+        34,
+        35
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Emergency kit for patients at home",
+      "domain": "G",
+      "horizon": "Near",
+      "pitch": "Everything a paramedic needs, from a QR tag to a 30-second controller swap.",
+      "scores": {
+        "impact": 4,
+        "feasibility": 5,
+        "novelty": 2,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "A continuous-flow TAH patient has no palpable pulse, and first responders may have never seen the device.",
+      "how": "A wearable QR ID linking to a one-page EMS card, a grab bag with a backup controller and batteries, and a controller swap designed around 30 s of ride-through power.",
+      "build": "Time swaps with untrained volunteers (target under 30 s), test whether paramedic students understand the card, and certify the lithium cells for transport.",
+      "refs": [
+        36,
+        1
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Preparedness plan with a comfort-mode protocol",
+      "domain": "H",
+      "horizon": "Near",
+      "pitch": "A plan for when transplant becomes impossible, with a calm, controlled comfort mode.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 4,
+        "novelty": 4,
+        "evidence": 3,
+        "business": 2
+      },
+      "problem": "Switching off a TAH means immediate death, with no native heart to fall back on. Families and staff face alarms and uncertainty.",
+      "how": "A pre-implant plan covering stroke, multi-organ failure and untreatable infection, plus a two-person, clinician-only comfort mode that silences alarms and steps speed down over a set time.",
+      "build": "An authenticated state in the controller state machine, and the haemodynamic course of the step-down simulated in the model.",
+      "refs": [
+        37,
+        38,
+        8
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Patient-reported outcomes linked to device data",
+      "domain": "H",
+      "horizon": "Medium",
+      "pitch": "Quality-of-life scores plotted beside the pump data, with referral triggers.",
+      "scores": {
+        "impact": 3,
+        "feasibility": 4,
+        "novelty": 2,
+        "evidence": 4,
+        "business": 3
+      },
+      "problem": "Device data shows how the pump is doing, not the patient. In PAL-HF, palliative care improved KCCQ by 9.49 points.",
+      "how": "KCCQ-12 every 2 weeks, EQ-5D-5L monthly and a caregiver burden scale, plotted on the same timeline as flow and alarms, with referral triggers.",
+      "build": "Licensed digital instruments, a shared data dictionary with telemetry, and a usability pilot.",
+      "refs": [
+        39
+      ]
+    }
+  ],
+  "references": [
+    "Monash University. Australia’s first durable total artificial heart implant announced as a success. 2025. https://www.monash.edu/news/articles/australias-first-durable-total-artificial-heart-implant-announced-as-a-success",
+    "Emmanuel S, Jansz P, McGiffin D, Kure C, Watson A, Connellan M, et al. Anatomical human fitting of the BiVACOR total artificial heart. Artif Organs. 2022;46(1):50–6.",
+    "Moore RA, Madueme PC, Lorts A, Morales DL, Taylor MD. Virtual implantation evaluation of the total artificial heart and compatibility: beyond standard fit criteria. J Heart Lung Transplant. 2014;33(11):1180–3.",
+    "Fritschi A, et al. Image based evaluation of mediastinal constraints for the development of a pulsatile total artificial heart. Biomed Eng Online. 2013;12:81.",
+    "ISO 14708-5:2020. Implants for surgery — Active implantable medical devices — Part 5: Circulatory support devices.",
+    "Malas J, et al. Experience with SynCardia total artificial heart as a bridge to transplantation in 100 patients. Ann Thorac Surg. 2023;115(3):725–32.",
+    "Leprince P, et al. Expanded polytetrafluoroethylene membranes to wrap surfaces of circulatory support devices in patients undergoing bridge to heart transplantation. Eur J Cardiothorac Surg. 2001;19(3):302–6.",
+    "Saeed D, Feldman D, El Banayosy A, et al. The 2023 ISHLT guidelines for mechanical circulatory support: a 10-year update. J Heart Lung Transplant. 2023;42(7):e1–e222.",
+    "Kusne S, Mooney M, Danziger-Isakov L, et al. An ISHLT consensus document for prevention and management strategies for mechanical circulatory support infection. J Heart Lung Transplant. 2017;36(10):1137–53.",
+    "Aslam S, Cowger J, Shah P, et al. ISHLT 2024 infection definitions for durable and acute mechanical circulatory support devices. J Heart Lung Transplant. 2024;43(7):1039–50.",
+    "Dean D, et al. Reduction in driveline infection rates: results from the HeartMate II Multicenter Driveline Silicone Skin Interface (SSI) Registry. J Heart Lung Transplant. 2015;34(6):781–9.",
+    "Schmidt T, Mewes P, Hoffmann JD, et al. Improved aftercare in LVAD patients: development and feasibility of a smartphone application as a first step for telemonitoring. Artif Organs. 2020;44(3):248–56.",
+    "Erasmus MC. Non-invasive detection of driveline infections in patients with an LVAD (DRIVE-ID). ClinicalTrials.gov NCT06867887.",
+    "ASTM F1841. Standard practice for assessment of hemolysis in continuous flow blood pumps. ASTM International.",
+    "Fang P, Du J, Boraschi A, et al. Insights into the low rate of in-pump thrombosis with the HeartMate 3: does the artificial pulse improve washout? Front Cardiovasc Med. 2022;9:775780.",
+    "Greatrex NA, Timms DL, Kurita N, Palmer EW, Masuzawa T. Axial magnetic bearing development for the BiVACOR rotary BiVAD/TAH. IEEE Trans Biomed Eng. 2010;57(3):714–21.",
+    "Gross C, Dimitrov K, Riebandt J, et al. Validation of intrinsic LVAD data tracking algorithm for early recognition of centrifugal flow pump thrombosis. Life (Basel). 2022;12(4):563.",
+    "Cowger JA, Romano MA, Shah P, et al. Hemolysis: a harbinger of adverse outcome after left ventricular assist device implant. J Heart Lung Transplant. 2014;33(1):35–43.",
+    "Heart pump controller. US Patent 8,636,638.",
+    "System and method for controlling the position of a levitated rotor. US Patent 10,166,318.",
+    "Yamada Y, Masuzawa T, Timms DL. Total artificial heart with a single magnetically suspended motor and its flow balance regulation. J Jpn Soc Appl Electromagn Mech. 2015;23(1):157–62.",
+    "AlOmari AHH, Savkin AV, Stevens M, et al. Developments in control systems for rotary left ventricular assist devices for heart failure patients: a review. Physiol Meas. 2013;34(1):R1–27.",
+    "Mansouri M, Gregory SD, Salamonsen RF, et al. Preload-based Starling-like control of rotary blood pumps: an in-vitro evaluation. PLoS One. 2017;12(2):e0172393.",
+    "Fukamachi K, Shiose A, Massiello A, et al. Preload sensitivity in cardiac assist devices. Ann Thorac Surg. 2013;95(1):373–80.",
+    "Simaan MA, Ferreira A, Chen S, Antaki JF, Galati DG. A dynamical state space representation and performance analysis of a feedback-controlled rotary LVAD. IEEE Trans Control Syst Technol. 2009;17(1):15–28.",
+    "Pya Y, Maly J, Bekbossynova M, et al. First human use of a wireless coplanar energy transfer coupled with a continuous-flow LVAD. J Heart Lung Transplant. 2019;38(4):339–43.",
+    "Karim ML, Grimes R, Larkin H, et al. Reduced heating wireless energy transmission system for powering implanted circulatory assist devices. Sensors. 2025;25(5):1311.",
+    "Transmission unit comprising a transmission coil and a temperature sensor. US Patent 12,102,835 B2.",
+    "Slaughter MS, Schlöglhofer T, Rich JD, et al. A power tracking algorithm for early detection of centrifugal flow pump thrombosis. ASAIO J. 2021;67(9):1018–25.",
+    "Ospedale San Raffaele. Method for determining artificial pump dysfunction. US Patent 12,194,288 B2.",
+    "Thohan V, Abraham J, Burdorf A, et al. Use of a pulmonary artery pressure sensor to manage patients with left ventricular assist devices. Circ Heart Fail. 2023;16(6):e009960.",
+    "Veenis JF, Manintveld OC, Constantinescu AA, et al. Design and rationale of haemodynamic guidance with CardioMEMS in patients with an LVAD: the HEMO-VAD pilot study. ESC Heart Fail. 2019;6(1):194–201.",
+    "Corral-Acero J, Margara F, Marciniak M, et al. The ‘Digital Twin’ to enable the vision of precision cardiology. Eur Heart J. 2020;41(48):4556–64.",
+    "ISO 11607-1 and ISO 11607-2. Packaging for terminally sterilized medical devices.",
+    "ASTM D4169. Standard practice for performance testing of shipping containers and systems.",
+    "Peberdy MA, Gluck JA, Ornato JP, et al. Cardiopulmonary resuscitation in adults and children with mechanical circulatory support: an AHA scientific statement. Circulation. 2017;135(24):e1115–34.",
+    "Swetz KM, Freeman MR, AbouEzzeddine OF, et al. Palliative medicine consultation for preparedness planning in patients receiving LVADs as destination therapy. Mayo Clin Proc. 2011;86(6):493–500.",
+    "Swetz KM, Kamal AH, Matlock DD, et al. Preparedness planning before mechanical circulatory support: a “how-to” guide for palliative medicine clinicians. J Pain Symptom Manage. 2014;47(5):926–35.",
+    "Rogers JG, Patel CB, Mentz RJ, et al. Palliative care in heart failure: the PAL-HF randomized, controlled clinical trial. J Am Coll Cardiol. 2017;70(3):331–41.",
+    "Mehra MR, Netuka I, Uriel N, et al. Aspirin and hemocompatibility events with an LVAD in advanced heart failure: the ARIES-HM3 randomized clinical trial. JAMA. 2023;330(22):2171–81.",
+    "Thenappan T, Stulak JM, Agarwal R, et al. Early intervention for LDH elevation improves clinical outcomes in patients with the HeartMate II LVAD: insights from the PREVENT study. J Heart Lung Transplant. 2018;37(1):25–32.",
+    "An ISHLT consensus statement on strategies to prevent and manage hemocompatibility related adverse events in patients with a durable, continuous-flow VAD. J Heart Lung Transplant. 2024;43(8):1199–234.",
+    "US FDA. Investigational Device Exemptions for early feasibility medical device clinical studies, including certain first in human studies. Guidance. 2013.",
+    "BiVACOR. Total artificial heart implanted in five patients as part of FDA early feasibility study. Business Wire. 2024 Dec 18.",
+    "BiVACOR. Total artificial heart receives FDA Breakthrough Device Designation. Business Wire. 2025 May 29."
+  ]
+}

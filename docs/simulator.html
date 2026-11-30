@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulator · CardiaNova</title>
-  <meta name="description" content="Run the CardiaNova 0D circulation model in the browser: four balance strategies, six validation scenarios and the Eq. 71 stability check.">
+  <meta name="description" content="Run the CardiaNova 0D circulation model in the browser: five balance strategies, the Eq. 71 stability check, a sensorless observer, a digital twin fit and clot alerts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -27,9 +27,17 @@
 
   <main>
     <div class="wrap" style="padding:40px 0 8px">
-      <h1 style="font-size:clamp(2rem,4vw,3rem)">Balance simulator</h1>
-      <p class="note" style="font-size:1rem">This is <code>cardianova_0d.py</code> ported to JavaScript: the same equations and parameters, checked against the Python output. Choose a control strategy and a disturbance; the disturbance starts at 60 s. Pump geometry, losses and the axial-shift gain are still placeholders, so read the trends rather than the absolute numbers. To watch the same runs inside the pump, open the <a href="pump3d.html">3D pump</a>.</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Simulator</h1>
+      <p class="note" style="font-size:1rem">This is <code>cardianova_0d.py</code> and <code>cardianova_lab.py</code> ported to JavaScript: the same equations and parameters, checked against the Python output. Disturbances start at 60 s. Pump geometry, losses, the axial-shift gain and the monitoring signals are still placeholders, so read the trends rather than the absolute numbers. To watch the balance runs inside the pump, open the <a href="pump3d.html">3D pump</a>.</p>
+      <div class="tabs" role="tablist" aria-label="Simulations">
+        <button role="tab" id="t-balance" aria-controls="tab-balance" aria-selected="true">Balance</button>
+        <button role="tab" id="t-observer" aria-controls="tab-observer" aria-selected="false">Sensorless observer</button>
+        <button role="tab" id="t-twin" aria-controls="tab-twin" aria-selected="false">Digital twin</button>
+        <button role="tab" id="t-clot" aria-controls="tab-clot" aria-selected="false">Clot alert</button>
+      </div>
     </div>
+
+    <div id="tab-balance" role="tabpanel" aria-labelledby="t-balance">
 
     <div class="wrap sim-layout" style="padding-bottom:48px">
       <aside class="sim-controls">
@@ -40,8 +48,9 @@
             <label class="radio"><input type="radio" name="balance" value="axial"><span><span class="swatch" style="background:#4fd1c5"></span>Shared rotor + axial shift<small>Rotor slides up to ±0.5 mm to rebalance</small></span></label>
             <label class="radio"><input type="radio" name="balance" value="speed" checked><span><span class="swatch" style="background:#b07cff"></span>LAP feedback<small>Eq. 71 corrected to use left atrial pressure</small></span></label>
             <label class="radio"><input type="radio" name="balance" value="printed"><span><span class="swatch" style="background:#ff4f5e"></span>Eq. 71 as printed<small>Feeds back on right atrial pressure</small></span></label>
+            <label class="radio"><input type="radio" name="balance" value="pi"><span><span class="swatch" style="background:#ff7ac6"></span>PI + suction guard<small>Idea 10: adds integral action, so LAP returns to 8 mmHg</small></span></label>
           </fieldset>
-          <label class="toggle"><input type="checkbox" id="compare"> Overlay all four strategies</label>
+          <label class="toggle"><input type="checkbox" id="compare"> Overlay all five strategies</label>
         </div>
 
         <div class="panel">
@@ -54,7 +63,7 @@
             <div class="slider"><label for="spd">Commanded speed <output id="spd-out"></output></label><input type="range" id="spd" min="0.8" max="1.2" step="0.01" value="1"></div>
           </div>
           <div class="slider"><label for="kbal">Feedback gain K<sub>bal</sub> <output id="kbal-out"></output></label><input type="range" id="kbal" min="0" max="300" step="5" value="40"></div>
-          <p class="note" style="margin:6px 0 0">The gain applies to the two feedback strategies. The design report uses 40 rpm per mmHg.</p>
+          <p class="note" style="margin:6px 0 0">The proportional gain applies to the three feedback strategies; the report uses 40 rpm per mmHg. PI adds an integral gain of 4 rpm per mmHg per second.</p>
         </div>
       </aside>
 
@@ -87,28 +96,104 @@
           <p>Each point is the slowest mode of the circulation, linearised at the design point, for one feedback gain. Below zero the balance settles; above zero it runs away. The corrected law only makes the system settle faster, while the printed law slows recovery at every gain and goes unstable past the crossover.</p>
         </div>
         <div class="chart-card"><div id="chart-stab"></div>
-          <div class="legend"><span><i style="background:#b07cff"></i>LAP feedback (corrected)</span><span><i style="background:#ff4f5e"></i>Eq. 71 as printed</span><span><i style="background:var(--muted)"></i>Current gain</span></div>
+          <div class="legend"><span><i style="background:#b07cff"></i>LAP feedback (corrected)</span><span><i style="background:#ff7ac6"></i>PI + suction guard</span><span><i style="background:#ff4f5e"></i>Eq. 71 as printed</span><span><i style="background:var(--muted)"></i>Current gain</span></div>
           <p class="status" id="stab-summary"></p>
         </div>
       </div>
     </section>
+    </div>
+
+    <div id="tab-observer" role="tabpanel" aria-labelledby="t-observer" hidden>
+      <div class="wrap sim-layout" style="padding-bottom:48px">
+        <aside class="sim-controls">
+          <div class="panel">
+            <h2>Idea 9: read the imbalance from the bearing</h2>
+            <p class="note">The two impellers push the rotor in opposite directions, so the force the axial bearing must hold is a measure of LAP minus RAP. No pressure sensor is implanted. This runs the shared-rotor strategy.</p>
+            <label for="ob-scenario"><strong style="font-family:var(--font-display)">Disturbance</strong></label>
+            <select id="ob-scenario" style="margin-top:8px"></select>
+            <div class="slider"><label for="ob-gain">Calibration error <output id="ob-gain-out"></output></label><input type="range" id="ob-gain" min="-20" max="20" step="1" value="10"></div>
+            <p class="note" style="margin:4px 0 0">For example, blood viscosity changing with haematocrit.</p>
+            <div class="slider"><label for="ob-noise">Breathing noise <output id="ob-noise-out"></output></label><input type="range" id="ob-noise" min="0" max="4" step="0.1" value="1.5"></div>
+            <label class="toggle"><input type="checkbox" id="ob-recal"> Twin recalibrates the gain at 180 s</label>
+          </div>
+        </aside>
+        <div class="sim-charts">
+          <div class="chart-card"><div id="ob-chart"></div><div class="legend"><span><i style="background:var(--flow)"></i>True LAP minus RAP</span><span><i style="background:var(--best)"></i>Bearing estimate</span></div></div>
+          <div class="chart-card"><div id="ob-err"></div></div>
+          <div class="chart-card"><table class="results"><thead><tr><th>After the disturbance</th><th>Value</th><th>Gate A target</th></tr></thead><tbody id="ob-results"></tbody></table>
+            <p class="status" id="ob-summary"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-twin" role="tabpanel" aria-labelledby="t-twin" hidden>
+      <div class="wrap sim-layout" style="padding-bottom:48px">
+        <aside class="sim-controls">
+          <div class="panel">
+            <h2>Idea 16: fit a digital twin</h2>
+            <p class="note">Set a hidden patient. The twin sees only what an implant can measure (arterial pressure from a cuff, both pump flows and the rotor’s axial position) and works back to the patient’s resistances and blood volume.</p>
+            <div class="slider"><label for="tw-svr">Hidden systemic resistance <output id="tw-svr-out"></output></label><input type="range" id="tw-svr" min="0.6" max="2" step="0.05" value="1.3"></div>
+            <div class="slider"><label for="tw-pvr">Hidden pulmonary resistance <output id="tw-pvr-out"></output></label><input type="range" id="tw-pvr" min="0.5" max="4" step="0.1" value="1.8"></div>
+            <div class="slider"><label for="tw-dv">Hidden blood volume change <output id="tw-dv-out"></output></label><input type="range" id="tw-dv" min="-500" max="800" step="25" value="250"></div>
+            <div class="slider"><label for="tw-bias">Cuff pressure error <output id="tw-bias-out"></output></label><input type="range" id="tw-bias" min="-10" max="10" step="1" value="0"></div>
+            <div class="actions" style="margin-top:14px"><button class="btn btn-primary" type="button" id="tw-run">Fit the twin</button></div>
+          </div>
+        </aside>
+        <div class="sim-charts">
+          <div class="chart-card"><div id="tw-svr-chart"></div></div>
+          <div class="chart-card"><div id="tw-pvr-chart"></div></div>
+          <div class="chart-card"><div id="tw-dv-chart"></div></div>
+          <div class="chart-card"><table class="results"><thead><tr><th>Parameter</th><th>Hidden</th><th>Twin</th><th>Error</th></tr></thead><tbody id="tw-results"></tbody></table>
+            <p class="status" id="tw-summary"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-clot" role="tabpanel" aria-labelledby="t-clot" hidden>
+      <div class="wrap sim-layout" style="padding-bottom:48px">
+        <aside class="sim-controls">
+          <div class="panel">
+            <h2>Ideas 8 and 14: catch a clot early</h2>
+            <p class="note">A deposit grows on the left impeller from 60 s. It costs head, adds drag and unbalances the rotor. Time is compressed: a real deposit builds over days. Each alert fires when its signal stays above the threshold for 10 s.</p>
+            <label for="cl-balance"><strong style="font-family:var(--font-display)">Control strategy</strong></label>
+            <select id="cl-balance" style="margin-top:8px">
+              <option value="none">Fixed speed</option>
+              <option value="axial" selected>Shared rotor + axial shift</option>
+              <option value="speed">LAP feedback (corrected Eq. 71)</option>
+              <option value="pi">PI + suction guard</option>
+            </select>
+            <div class="slider"><label for="cl-growth">Time for the deposit to grow <output id="cl-growth-out"></output></label><input type="range" id="cl-growth" min="120" max="600" step="30" value="240"></div>
+            <div class="slider"><label for="cl-power">Power alert threshold <output id="cl-power-out"></output></label><input type="range" id="cl-power" min="3" max="20" step="1" value="8"></div>
+            <div class="slider"><label for="cl-vib">Vibration alert threshold <output id="cl-vib-out"></output></label><input type="range" id="cl-vib" min="10" max="80" step="5" value="30"></div>
+          </div>
+        </aside>
+        <div class="sim-charts">
+          <div class="chart-card"><div id="cl-power-chart"></div></div>
+          <div class="chart-card"><div id="cl-vib-chart"></div></div>
+          <div class="chart-card"><div id="cl-flow-chart"></div></div>
+          <div class="chart-card"><table class="results"><thead><tr><th>Event</th><th>Time (s)</th><th>After the deposit starts</th><th>Warning before flow drops</th></tr></thead><tbody id="cl-results"></tbody></table>
+            <p class="status" id="cl-summary"></p></div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
-      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a><a href="edit.html" class="footer-edit">Edit content</a></p>
     </div>
   </footer>
 
+  <script type="module" src="assets/sim-lab.js"></script>
   <script type="module">
     import {
       Balance, BALANCE_LABEL, LAP_CONGESTION, RAP_CONGESTION, SCENARIOS, T0, build, growthRate, metrics, scenario, simulate, step,
     } from './assets/model.js';
     import { lineChart } from './assets/chart.js';
 
-    const COLORS = { none: '#9aa3ae', axial: '#4fd1c5', speed: '#b07cff', printed: '#ff4f5e' };
-    const ORDER = ['none', 'axial', 'speed', 'printed'];
+    const COLORS = { none: '#9aa3ae', axial: '#4fd1c5', speed: '#b07cff', printed: '#ff4f5e', pi: '#ff7ac6' };
+    const ORDER = ['none', 'axial', 'speed', 'printed', 'pi'];
     const $ = (id) => document.getElementById(id);
 
     const sel = $('scenario');
@@ -206,11 +291,12 @@
         <td class="${mt.suction_s > 0 ? 'bad' : 'good'}">${mt.suction_s.toFixed(1)}</td></tr>`).join('');
 
       const { b, mt } = runs.find((x) => x.b === chosen) || runs[0];
-      const NAME = { none: 'fixed speed', axial: 'the shared rotor and axial shift', speed: 'LAP feedback', printed: 'Eq. 71 as printed' };
+      const NAME = { none: 'fixed speed', axial: 'the shared rotor and axial shift', speed: 'LAP feedback', printed: 'Eq. 71 as printed', pi: 'PI control' };
       const bits = [`With ${NAME[b]}, left atrial pressure ranges from ${mt.LAP_min.toFixed(1)} to ${mt.LAP_max.toFixed(1)} mmHg and ends at ${mt.LAP_end.toFixed(1)}.`];
       if (mt.LAP_max > LAP_CONGESTION) bits.push('It crosses the congestion line, so the lungs would flood.');
       if (mt.suction_s > 0) bits.push(`An atrium sits in suction for ${mt.suction_s.toFixed(0)} s.`);
-      if (Math.abs(mt.LAP_end - 8) > 2 && mt.LAP_max <= LAP_CONGESTION) bits.push('It settles away from the 8 mmHg target: proportional control leaves a steady error, which idea 10 removes with integral action.');
+      if (Math.abs(mt.LAP_end - 8) > 2 && mt.LAP_max <= LAP_CONGESTION && b !== 'pi') bits.push('It settles away from the 8 mmHg target: proportional control leaves a steady error, which the PI strategy removes.');
+      if (b === 'pi' && sc.id === 'sensor') bits.push('Integral action trusts the sensor completely, so a sensor error moves the true pressure until the suction guard stops it at 3 mmHg. That is the case for a calibration anchor (idea 15).');
       $('summary').textContent = bits.join(' ');
     }
 
@@ -219,13 +305,14 @@
     const rates = {
       speed: gains.map((k) => growthRate(build(Balance.SPEED, { device: { K_bal_rpm_per_mmhg: k } }))),
       printed: gains.map((k) => growthRate(build(Balance.SPEED_AS_PRINTED, { device: { K_bal_rpm_per_mmhg: k } }))),
+      pi: gains.map((k) => growthRate(build(Balance.PI, { device: { K_bal_rpm_per_mmhg: k } }))),
     };
     let kCrit = NaN;
     for (let i = 1; i < gains.length; i++) {
       const a = rates.printed[i - 1], c = rates.printed[i];
       if (a <= 0 && c > 0) kCrit = gains[i - 1] + (gains[i] - gains[i - 1]) * (-a) / (c - a);
     }
-    const allRates = [...rates.speed, ...rates.printed];
+    const allRates = [...rates.speed, ...rates.printed, ...rates.pi];
     const yMin = Math.floor(Math.min(...allRates) * 20) / 20, yMax = Math.ceil(Math.max(...allRates, 0.05) * 20) / 20;
 
     function renderStability() {
@@ -235,12 +322,12 @@
         xLabel: 'Feedback gain K_bal (rpm per mmHg)',
         limits: [{ y: 0, label: 'Above zero the balance runs away; below it settles', color: 'var(--muted)', anchor: 'start' }],
         events: [{ x: k, label: `current gain ${k}`, dy: 16 }, ...(Number.isFinite(kCrit) ? [{ x: kCrit, label: `crossover ${kCrit.toFixed(0)}` }] : [])],
-        series: [{ x: gains, y: rates.speed, color: '#b07cff' }, { x: gains, y: rates.printed, color: '#ff4f5e' }],
+        series: [{ x: gains, y: rates.speed, color: '#b07cff' }, { x: gains, y: rates.pi, color: '#ff7ac6' }, { x: gains, y: rates.printed, color: '#ff4f5e' }],
       });
       const i = Math.round(k / 5);
       const pr = rates.printed[i];
       $('stab-summary').textContent = `With no control the slowest mode decays at ${(-rates.printed[0]).toFixed(3)} per second, an ${(1 / -rates.printed[0]).toFixed(0)} s time constant. `
-        + `The printed law goes unstable above ${kCrit.toFixed(0)} rpm/mmHg. At K = ${k} it ${pr > 0 ? 'runs away' : 'settles'} (${pr.toFixed(3)} 1/s), and the corrected law gives ${rates.speed[i].toFixed(3)} 1/s.`;
+        + `The printed law goes unstable above ${kCrit.toFixed(0)} rpm/mmHg. At K = ${k} it ${pr > 0 ? 'runs away' : 'settles'} (${pr.toFixed(3)} 1/s), the corrected law gives ${rates.speed[i].toFixed(3)} 1/s and PI gives ${rates.pi[i].toFixed(3)} 1/s.`;
     }
 
     let pending = 0;
