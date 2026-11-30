@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Build tooling for the CardiaNova website. The site itself is static and lives in docs/.",
   "scripts": {
-    "build:3d": "esbuild site-src/pump3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=docs/assets/pump3d.bundle.js",
+    "build:3d": "esbuild site-src/lab3d/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=docs/assets/lab3d.bundle.js",
+    "build:anatomy": "python3 tools/build_anatomy.py",
     "check:model": "node tools/check_js_model.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,1328 @@
+{
+ "source": "BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0. Adapted: subset, merged, simplified, quantised. Lungs generated.",
+ "units": "metres, Y up, +X patient left, +Z anterior",
+ "bin": "light.bin",
+ "parts": [
+  {
+   "key": "skin",
+   "name": "Skin",
+   "group": "skin",
+   "vertexCount": 12636,
+   "indexCount": 73827,
+   "index32": false,
+   "bounds": [
+    [
+     -0.333977,
+     2.8e-05,
+     -0.14534
+    ],
+    [
+     0.332843,
+     1.719584,
+     0.14677
+    ]
+   ],
+   "positions": 0,
+   "normals": 75816,
+   "indices": 113724,
+   "source": [
+    "FJ2810"
+   ]
+  },
+  {
+   "key": "wall_ra",
+   "name": "Wall of right atrium",
+   "group": "atrium",
+   "info": "Kept with CardiaNova: the right inflow cuff is sewn to it.",
+   "vertexCount": 2545,
+   "indexCount": 11736,
+   "index32": false,
+   "bounds": [
+    [
+     -0.036257,
+     1.261211,
+     -0.003644
+    ],
+    [
+     0.006715,
+     1.357611,
+     0.062556
+    ]
+   ],
+   "positions": 261380,
+   "normals": 276652,
+   "indices": 284288,
+   "source": [
+    "FJ2439"
+   ]
+  },
+  {
+   "key": "wall_la",
+   "name": "Wall of left atrium",
+   "group": "atrium",
+   "info": "Kept with CardiaNova: the left inflow cuff is sewn to it.",
+   "vertexCount": 2414,
+   "indexCount": 12270,
+   "index32": false,
+   "bounds": [
+    [
+     -0.022781,
+     1.277601,
+     -0.029772
+    ],
+    [
+     0.063167,
+     1.350431,
+     0.051048
+    ]
+   ],
+   "positions": 307760,
+   "normals": 322244,
+   "indices": 329488,
+   "source": [
+    "FJ2438"
+   ]
+  },
+  {
+   "key": "wall_v",
+   "name": "Wall of ventricles",
+   "group": "ventricle",
+   "info": "Removed when CardiaNova is implanted. The device takes over both pumping chambers.",
+   "vertexCount": 5009,
+   "indexCount": 19764,
+   "index32": false,
+   "bounds": [
+    [
+     -0.023024,
+     1.252331,
+     -0.016997
+    ],
+    [
+     0.07914,
+     1.343978,
+     0.076591
+    ]
+   ],
+   "positions": 354028,
+   "normals": 384084,
+   "indices": 399112,
+   "source": [
+    "FJ2428"
+   ]
+  },
+  {
+   "key": "cav_lv",
+   "name": "Cavity of left ventricle",
+   "group": "cavity",
+   "vertexCount": 749,
+   "indexCount": 4404,
+   "index32": false,
+   "bounds": [
+    [
+     0.006467,
+     1.262181,
+     -0.013598
+    ],
+    [
+     0.070246,
+     1.329661,
+     0.058522
+    ]
+   ],
+   "positions": 438640,
+   "normals": 443136,
+   "indices": 445384,
+   "source": [
+    "FJ2422"
+   ]
+  },
+  {
+   "key": "cav_rv",
+   "name": "Cavity of right ventricle",
+   "group": "cavity",
+   "vertexCount": 817,
+   "indexCount": 4830,
+   "index32": false,
+   "bounds": [
+    [
+     -0.018846,
+     1.257591,
+     0.015195
+    ],
+    [
+     0.05258,
+     1.338141,
+     0.073418
+    ]
+   ],
+   "positions": 454192,
+   "normals": 459096,
+   "indices": 461548,
+   "source": [
+    "FJ2423"
+   ]
+  },
+  {
+   "key": "cav_la",
+   "name": "Cavity of left atrium",
+   "group": "cavity",
+   "vertexCount": 547,
+   "indexCount": 2976,
+   "index32": false,
+   "bounds": [
+    [
+     -0.020385,
+     1.284561,
+     -0.02901
+    ],
+    [
+     0.048324,
+     1.346401,
+     0.026761
+    ]
+   ],
+   "positions": 471208,
+   "normals": 474492,
+   "indices": 476136,
+   "source": [
+    "FJ2425"
+   ]
+  },
+  {
+   "key": "cav_ra",
+   "name": "Cavity of right atrium",
+   "group": "cavity",
+   "vertexCount": 697,
+   "indexCount": 3858,
+   "index32": false,
+   "bounds": [
+    [
+     -0.034174,
+     1.263371,
+     -0.007495
+    ],
+    [
+     0.003187,
+     1.355581,
+     0.053547
+    ]
+   ],
+   "positions": 482088,
+   "normals": 486272,
+   "indices": 488364,
+   "source": [
+    "FJ2424"
+   ]
+  },
+  {
+   "key": "v_mitral",
+   "name": "Mitral valve",
+   "group": "valve",
+   "info": "Removed with the ventricles.",
+   "vertexCount": 3122,
+   "indexCount": 14172,
+   "index32": false,
+   "bounds": [
+    [
+     0.011763,
+     1.277711,
+     -0.014555
+    ],
+    [
+     0.062854,
+     1.313991,
+     0.041588
+    ]
+   ],
+   "positions": 496080,
+   "normals": 514812,
+   "indices": 524180,
+   "source": [
+    "FJ2420",
+    "FJ2432"
+   ]
+  },
+  {
+   "key": "v_tricuspid",
+   "name": "Tricuspid valve",
+   "group": "valve",
+   "info": "Removed with the ventricles.",
+   "vertexCount": 3952,
+   "indexCount": 20178,
+   "index32": false,
+   "bounds": [
+    [
+     -0.021077,
+     1.266751,
+     0.013573
+    ],
+    [
+     0.029501,
+     1.314551,
+     0.056307
+    ]
+   ],
+   "positions": 552524,
+   "normals": 576236,
+   "indices": 588092,
+   "source": [
+    "FJ2421",
+    "FJ2433",
+    "FJ2436"
+   ]
+  },
+  {
+   "key": "v_aortic",
+   "name": "Aortic valve",
+   "group": "valve",
+   "info": "Removed; the left outflow graft is sewn to the aorta above it.",
+   "vertexCount": 1239,
+   "indexCount": 6396,
+   "index32": false,
+   "bounds": [
+    [
+     0.005668,
+     1.311521,
+     0.004826
+    ],
+    [
+     0.032388,
+     1.333191,
+     0.032441
+    ]
+   ],
+   "positions": 628448,
+   "normals": 635884,
+   "indices": 639604,
+   "source": [
+    "FJ2426",
+    "FJ2431",
+    "FJ2435"
+   ]
+  },
+  {
+   "key": "v_pulmonary",
+   "name": "Pulmonary valve",
+   "group": "valve",
+   "info": "Removed; the right outflow graft is sewn to the pulmonary trunk above it.",
+   "vertexCount": 2025,
+   "indexCount": 10806,
+   "index32": false,
+   "bounds": [
+    [
+     0.008768,
+     1.323011,
+     0.027603
+    ],
+    [
+     0.040922,
+     1.343381,
+     0.059581
+    ]
+   ],
+   "positions": 652396,
+   "normals": 664548,
+   "indices": 670624,
+   "source": [
+    "FJ2417",
+    "FJ2427",
+    "FJ2434"
+   ]
+  },
+  {
+   "key": "papillary",
+   "name": "Papillary muscles",
+   "group": "ventricle",
+   "vertexCount": 2486,
+   "indexCount": 11286,
+   "index32": false,
+   "bounds": [
+    [
+     0.007165,
+     1.256551,
+     0.004767
+    ],
+    [
+     0.07454,
+     1.318281,
+     0.07271
+    ]
+   ],
+   "positions": 692236,
+   "normals": 707152,
+   "indices": 714612,
+   "source": [
+    "FJ2418",
+    "FJ2419",
+    "FJ2429",
+    "FJ2430",
+    "FJ2437"
+   ]
+  },
+  {
+   "key": "coronary_a",
+   "name": "Coronary arteries",
+   "group": "artery",
+   "info": "Not needed after implant: they fed the ventricle muscle that is removed.",
+   "vertexCount": 13848,
+   "indexCount": 57918,
+   "index32": false,
+   "bounds": [
+    [
+     -0.021712,
+     1.253041,
+     -0.012999
+    ],
+    [
+     0.079391,
+     1.339111,
+     0.076517
+    ]
+   ],
+   "positions": 737184,
+   "normals": 820272,
+   "indices": 861816,
+   "source": [
+    "FJ2631",
+    "FJ2632",
+    "FJ2633",
+    "FJ2634",
+    "FJ2635",
+    "FJ2636",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "coronary_v",
+   "name": "Cardiac veins",
+   "group": "vein",
+   "vertexCount": 5032,
+   "indexCount": 20370,
+   "index32": false,
+   "bounds": [
+    [
+     -0.005522,
+     1.253191,
+     -0.018892
+    ],
+    [
+     0.076206,
+     1.331111,
+     0.072803
+    ]
+   ],
+   "positions": 977652,
+   "normals": 1007844,
+   "indices": 1022940,
+   "source": [
+    "FJ2655",
+    "FJ2657",
+    "FJ2658",
+    "FJ2659",
+    "FJ2660",
+    "FJ2661",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "asc_aorta",
+   "name": "Ascending aorta",
+   "group": "artery",
+   "info": "Receives the left outflow graft.",
+   "vertexCount": 225,
+   "indexCount": 1164,
+   "index32": false,
+   "bounds": [
+    [
+     -0.006822,
+     1.312171,
+     0.006662
+    ],
+    [
+     0.028943,
+     1.360011,
+     0.037439
+    ]
+   ],
+   "positions": 1063680,
+   "normals": 1065032,
+   "indices": 1065708,
+   "source": [
+    "FJ3413"
+   ]
+  },
+  {
+   "key": "arch_aorta",
+   "name": "Arch of aorta",
+   "group": "artery",
+   "vertexCount": 337,
+   "indexCount": 1788,
+   "index32": false,
+   "bounds": [
+    [
+     -0.006748,
+     1.360011,
+     -0.050155
+    ],
+    [
+     0.034838,
+     1.395201,
+     0.037163
+    ]
+   ],
+   "positions": 1068036,
+   "normals": 1070060,
+   "indices": 1071072,
+   "source": [
+    "FJ3411"
+   ]
+  },
+  {
+   "key": "desc_aorta",
+   "name": "Descending thoracic aorta",
+   "group": "artery",
+   "vertexCount": 300,
+   "indexCount": 1506,
+   "index32": false,
+   "bounds": [
+    [
+     0.001634,
+     1.206981,
+     -0.045883
+    ],
+    [
+     0.029827,
+     1.377821,
+     -0.000214
+    ]
+   ],
+   "positions": 1074648,
+   "normals": 1076448,
+   "indices": 1077348,
+   "source": [
+    "FJ1931"
+   ]
+  },
+  {
+   "key": "abd_aorta",
+   "name": "Abdominal aorta",
+   "group": "artery",
+   "vertexCount": 286,
+   "indexCount": 1494,
+   "index32": false,
+   "bounds": [
+    [
+     -0.000893,
+     1.026853,
+     -0.017518
+    ],
+    [
+     0.019991,
+     1.214021,
+     0.032776
+    ]
+   ],
+   "positions": 1080360,
+   "normals": 1082076,
+   "indices": 1082936,
+   "source": [
+    "FJ1932"
+   ]
+  },
+  {
+   "key": "arch_branches",
+   "name": "Arch branches",
+   "group": "artery",
+   "vertexCount": 1162,
+   "indexCount": 6198,
+   "index32": false,
+   "bounds": [
+    [
+     -0.082176,
+     1.382431,
+     -0.013152
+    ],
+    [
+     0.086547,
+     1.451791,
+     0.019657
+    ]
+   ],
+   "positions": 1085924,
+   "normals": 1092896,
+   "indices": 1096384,
+   "source": [
+    "FJ3417",
+    "FJ3479",
+    "FJ3483",
+    "FJ3564",
+    "FJ3579"
+   ]
+  },
+  {
+   "key": "iliac_a",
+   "name": "Iliac arteries",
+   "group": "artery",
+   "vertexCount": 673,
+   "indexCount": 3846,
+   "index32": false,
+   "bounds": [
+    [
+     -0.061287,
+     0.881724,
+     -0.022203
+    ],
+    [
+     0.065441,
+     1.042776,
+     0.052944
+    ]
+   ],
+   "positions": 1108780,
+   "normals": 1112820,
+   "indices": 1114840,
+   "source": [
+    "FJ3464",
+    "FJ3466",
+    "FJ3565",
+    "FJ3567"
+   ]
+  },
+  {
+   "key": "pulm_trunk",
+   "name": "Pulmonary trunk",
+   "group": "pulm_artery",
+   "info": "Receives the right outflow graft.",
+   "vertexCount": 674,
+   "indexCount": 2874,
+   "index32": false,
+   "bounds": [
+    [
+     0.011275,
+     1.334611,
+     0.016516
+    ],
+    [
+     0.042075,
+     1.371721,
+     0.058864
+    ]
+   ],
+   "positions": 1122532,
+   "normals": 1126576,
+   "indices": 1128600,
+   "source": [
+    "FJ2966"
+   ]
+  },
+  {
+   "key": "pulm_arteries",
+   "name": "Pulmonary arteries",
+   "group": "pulm_artery",
+   "vertexCount": 937,
+   "indexCount": 5598,
+   "index32": false,
+   "bounds": [
+    [
+     -0.058945,
+     1.302511,
+     -0.041912
+    ],
+    [
+     0.079049,
+     1.372141,
+     0.036555
+    ]
+   ],
+   "positions": 1134348,
+   "normals": 1139972,
+   "indices": 1142784,
+   "source": [
+    "FJ2924",
+    "FJ3019"
+   ]
+  },
+  {
+   "key": "pulm_veins",
+   "name": "Pulmonary veins",
+   "group": "pulm_vein",
+   "info": "Bring oxygenated blood from the lungs to the left atrium.",
+   "vertexCount": 1304,
+   "indexCount": 7614,
+   "index32": false,
+   "bounds": [
+    [
+     -0.037141,
+     1.279651,
+     -0.046482
+    ],
+    [
+     0.081816,
+     1.351331,
+     0.010848
+    ]
+   ],
+   "positions": 1153980,
+   "normals": 1161804,
+   "indices": 1165716,
+   "source": [
+    "FJ2925",
+    "FJ2933",
+    "FJ2944",
+    "FJ2950",
+    "FJ2955",
+    "FJ3020",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "svc",
+   "name": "Superior vena cava",
+   "group": "vein",
+   "info": "Returns blood from the upper body to the right atrium.",
+   "vertexCount": 296,
+   "indexCount": 1662,
+   "index32": false,
+   "bounds": [
+    [
+     -0.026635,
+     1.352921,
+     0.003587
+    ],
+    [
+     -0.004109,
+     1.387911,
+     0.027276
+    ]
+   ],
+   "positions": 1180944,
+   "normals": 1182720,
+   "indices": 1183608,
+   "source": [
+    "FJ3645"
+   ]
+  },
+  {
+   "key": "ivc",
+   "name": "Inferior vena cava",
+   "group": "vein",
+   "info": "Returns blood from the lower body to the right atrium.",
+   "vertexCount": 519,
+   "indexCount": 2238,
+   "index32": false,
+   "bounds": [
+    [
+     -0.026698,
+     1.029106,
+     0.003552
+    ],
+    [
+     -0.002153,
+     1.268611,
+     0.028625
+    ]
+   ],
+   "positions": 1186932,
+   "normals": 1190048,
+   "indices": 1191608,
+   "source": [
+    "FJ3441",
+    "FJ3659"
+   ]
+  },
+  {
+   "key": "bc_veins",
+   "name": "Brachiocephalic and subclavian veins",
+   "group": "vein",
+   "vertexCount": 1102,
+   "indexCount": 6120,
+   "index32": false,
+   "bounds": [
+    [
+     -0.086829,
+     1.373991,
+     0.005442
+    ],
+    [
+     0.094258,
+     1.431581,
+     0.032357
+    ]
+   ],
+   "positions": 1196084,
+   "normals": 1202696,
+   "indices": 1206004,
+   "source": [
+    "FJ3482",
+    "FJ3486",
+    "FJ3583",
+    "FJ3587"
+   ]
+  },
+  {
+   "key": "azygos",
+   "name": "Azygos system",
+   "group": "vein",
+   "vertexCount": 2981,
+   "indexCount": 17850,
+   "index32": false,
+   "bounds": [
+    [
+     -0.01813,
+     1.148391,
+     -0.057123
+    ],
+    [
+     0.031851,
+     1.405811,
+     0.031814
+    ]
+   ],
+   "positions": 1218244,
+   "normals": 1236132,
+   "indices": 1245076,
+   "source": [
+    "FJ3416",
+    "FJ3434",
+    "FJ1981"
+   ]
+  },
+  {
+   "key": "iliac_v",
+   "name": "Iliac veins",
+   "group": "vein",
+   "vertexCount": 1362,
+   "indexCount": 7140,
+   "index32": false,
+   "bounds": [
+    [
+     -0.052087,
+     0.873832,
+     -0.049382
+    ],
+    [
+     0.057135,
+     1.043285,
+     0.051591
+    ]
+   ],
+   "positions": 1280776,
+   "normals": 1288948,
+   "indices": 1293036,
+   "source": [
+    "FJ3465",
+    "FJ3484",
+    "FJ3522",
+    "FJ3523",
+    "FJ3524",
+    "FJ3566",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "trachea",
+   "name": "Trachea and main bronchi",
+   "group": "airway",
+   "vertexCount": 4116,
+   "indexCount": 21408,
+   "index32": false,
+   "bounds": [
+    [
+     -0.050353,
+     1.282171,
+     -0.038999
+    ],
+    [
+     0.072347,
+     1.473471,
+     0.010054
+    ]
+   ],
+   "positions": 1307316,
+   "normals": 1332012,
+   "indices": 1344360,
+   "source": [
+    "FJ2541",
+    "FJ2450",
+    "FJ2539"
+   ]
+  },
+  {
+   "key": "bronchi",
+   "name": "Bronchial tree",
+   "group": "airway",
+   "vertexCount": 17486,
+   "indexCount": 76854,
+   "index32": false,
+   "bounds": [
+    [
+     -0.11654,
+     1.202961,
+     -0.079675
+    ],
+    [
+     0.122877,
+     1.431251,
+     0.077871
+    ]
+   ],
+   "positions": 1387176,
+   "normals": 1492092,
+   "indices": 1544552,
+   "source": [
+    "FJ2441",
+    "FJ2442",
+    "FJ2443",
+    "FJ2444",
+    "FJ2445",
+    "FJ2446",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "esophagus",
+   "name": "Esophagus",
+   "group": "organ",
+   "vertexCount": 173,
+   "indexCount": 888,
+   "index32": false,
+   "bounds": [
+    [
+     -0.008811,
+     1.194151,
+     -0.033613
+    ],
+    [
+     0.023401,
+     1.468501,
+     0.024247
+    ]
+   ],
+   "positions": 1698260,
+   "normals": 1699300,
+   "indices": 1699820,
+   "source": [
+    "FJ2563"
+   ]
+  },
+  {
+   "key": "stomach",
+   "name": "Stomach",
+   "group": "organ",
+   "vertexCount": 852,
+   "indexCount": 5058,
+   "index32": false,
+   "bounds": [
+    [
+     -0.028772,
+     1.117991,
+     -0.01852
+    ],
+    [
+     0.105524,
+     1.235001,
+     0.09437
+    ]
+   ],
+   "positions": 1701596,
+   "normals": 1706708,
+   "indices": 1709264,
+   "source": [
+    "FJ2564"
+   ]
+  },
+  {
+   "key": "kidneys",
+   "name": "Kidneys",
+   "group": "organ",
+   "vertexCount": 1509,
+   "indexCount": 8976,
+   "index32": false,
+   "bounds": [
+    [
+     -0.087575,
+     1.045001,
+     -0.040352
+    ],
+    [
+     0.090383,
+     1.168551,
+     0.011777
+    ]
+   ],
+   "positions": 1719380,
+   "normals": 1728436,
+   "indices": 1732964,
+   "source": [
+    "FJ3145",
+    "FJ3147"
+   ]
+  },
+  {
+   "key": "spleen",
+   "name": "Spleen",
+   "group": "organ",
+   "vertexCount": 624,
+   "indexCount": 3618,
+   "index32": false,
+   "bounds": [
+    [
+     0.055634,
+     1.129721,
+     -0.053804
+    ],
+    [
+     0.113868,
+     1.199951,
+     0.041262
+    ]
+   ],
+   "positions": 1750916,
+   "normals": 1754660,
+   "indices": 1756532,
+   "source": [
+    "FJ2561"
+   ]
+  },
+  {
+   "key": "thymus",
+   "name": "Thymus",
+   "group": "organ",
+   "vertexCount": 946,
+   "indexCount": 4764,
+   "index32": false,
+   "bounds": [
+    [
+     -0.024754,
+     1.335661,
+     0.019742
+    ],
+    [
+     0.021814,
+     1.407861,
+     0.059289
+    ]
+   ],
+   "positions": 1763768,
+   "normals": 1769444,
+   "indices": 1772284,
+   "source": [
+    "FJ3150",
+    "FJ3151"
+   ]
+  },
+  {
+   "key": "diaphragm",
+   "name": "Diaphragm",
+   "group": "muscle",
+   "info": "The driveline passes below it, through the abdominal wall.",
+   "vertexCount": 5140,
+   "indexCount": 27132,
+   "index32": false,
+   "bounds": [
+    [
+     -0.122395,
+     1.064061,
+     -0.074084
+    ],
+    [
+     0.12084,
+     1.270671,
+     0.105301
+    ]
+   ],
+   "positions": 1781812,
+   "normals": 1812652,
+   "indices": 1828072,
+   "source": [
+    "FJ3131"
+   ]
+  },
+  {
+   "key": "sternum",
+   "name": "Sternum",
+   "group": "sternum",
+   "info": "Split down the middle (sternotomy) to reach the heart.",
+   "vertexCount": 4069,
+   "indexCount": 16698,
+   "index32": false,
+   "bounds": [
+    [
+     -0.02745,
+     1.242131,
+     0.030801
+    ],
+    [
+     0.02745,
+     1.403361,
+     0.113832
+    ]
+   ],
+   "positions": 1882336,
+   "normals": 1906752,
+   "indices": 1918960,
+   "source": [
+    "FJ3290",
+    "FJ3178",
+    "FJ3153"
+   ]
+  },
+  {
+   "key": "cartilage",
+   "name": "Costal cartilages",
+   "group": "cartilage",
+   "vertexCount": 5312,
+   "indexCount": 25584,
+   "index32": false,
+   "bounds": [
+    [
+     -0.109909,
+     1.180691,
+     0.022171
+    ],
+    [
+     0.108457,
+     1.398361,
+     0.11319
+    ]
+   ],
+   "positions": 1952356,
+   "normals": 1984228,
+   "indices": 2000164,
+   "source": [
+    "FJ3239",
+    "FJ3242",
+    "FJ3245",
+    "FJ3248",
+    "FJ3251",
+    "FJ3254",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "ribs",
+   "name": "Ribs",
+   "group": "bone",
+   "vertexCount": 19489,
+   "indexCount": 115140,
+   "index32": false,
+   "bounds": [
+    [
+     -0.137025,
+     1.086191,
+     -0.096359
+    ],
+    [
+     0.135734,
+     1.448591,
+     0.097658
+    ]
+   ],
+   "positions": 2051332,
+   "normals": 2168268,
+   "indices": 2226736,
+   "source": [
+    "FJ3225",
+    "FJ3226",
+    "FJ3227",
+    "FJ3228",
+    "FJ3229",
+    "FJ3230",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "t_spine",
+   "name": "Thoracic vertebrae",
+   "group": "bone",
+   "vertexCount": 13385,
+   "indexCount": 67260,
+   "index32": false,
+   "bounds": [
+    [
+     -0.037383,
+     1.128071,
+     -0.100019
+    ],
+    [
+     0.036321,
+     1.455011,
+     0.001385
+    ]
+   ],
+   "positions": 2457016,
+   "normals": 2537328,
+   "indices": 2577484,
+   "source": [
+    "FJ3154",
+    "FJ3155",
+    "FJ3156",
+    "FJ3158",
+    "FJ3160",
+    "FJ3163",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "l_spine",
+   "name": "Lumbar vertebrae",
+   "group": "bone",
+   "vertexCount": 7276,
+   "indexCount": 37860,
+   "index32": false,
+   "bounds": [
+    [
+     -0.051001,
+     0.982706,
+     -0.081755
+    ],
+    [
+     0.049574,
+     1.150091,
+     0.015353
+    ]
+   ],
+   "positions": 2712004,
+   "normals": 2755660,
+   "indices": 2777488,
+   "source": [
+    "FJ3157",
+    "FJ3159",
+    "FJ3162",
+    "FJ3165",
+    "FJ3168"
+   ]
+  },
+  {
+   "key": "clavicles",
+   "name": "Clavicles",
+   "group": "bone",
+   "vertexCount": 846,
+   "indexCount": 4938,
+   "index32": false,
+   "bounds": [
+    [
+     -0.145277,
+     1.386641,
+     -0.045612
+    ],
+    [
+     0.143942,
+     1.433551,
+     0.047078
+    ]
+   ],
+   "positions": 2853208,
+   "normals": 2858284,
+   "indices": 2860824,
+   "source": [
+    "FJ3237",
+    "FJ3362"
+   ]
+  },
+  {
+   "key": "scapulae",
+   "name": "Scapulae",
+   "group": "bone",
+   "vertexCount": 5993,
+   "indexCount": 35808,
+   "index32": false,
+   "bounds": [
+    [
+     -0.166455,
+     1.262061,
+     -0.105068
+    ],
+    [
+     0.166464,
+     1.427971,
+     0.002847
+    ]
+   ],
+   "positions": 2870700,
+   "normals": 2906660,
+   "indices": 2924640,
+   "source": [
+    "FJ3279",
+    "FJ3384"
+   ]
+  },
+  {
+   "key": "pelvis",
+   "name": "Hip bones",
+   "group": "bone",
+   "vertexCount": 2022,
+   "indexCount": 11118,
+   "index32": false,
+   "bounds": [
+    [
+     -0.144872,
+     0.830062,
+     -0.098881
+    ],
+    [
+     0.144754,
+     1.03598,
+     0.039019
+    ]
+   ],
+   "positions": 2996256,
+   "normals": 3008388,
+   "indices": 3014456,
+   "source": [
+    "FJ3152",
+    "FJ3288"
+   ]
+  },
+  {
+   "key": "lung_r",
+   "name": "Right lung (generated shape)",
+   "group": "lung",
+   "info": "BodyParts3D has no lung tissue. This shape is computed to fill the real rib cage above the real diaphragm.",
+   "vertexCount": 2308,
+   "indexCount": 13836,
+   "index32": false,
+   "bounds": [
+    [
+     -0.124475,
+     1.202983,
+     -0.077441
+    ],
+    [
+     -0.01344,
+     1.43749,
+     0.10237
+    ]
+   ],
+   "positions": 3036692,
+   "normals": 3050540,
+   "indices": 3057464,
+   "generated": true
+  },
+  {
+   "key": "lung_l",
+   "name": "Left lung (generated shape)",
+   "group": "lung",
+   "info": "BodyParts3D has no lung tissue. This shape is computed to fill the real rib cage above the real diaphragm.",
+   "vertexCount": 2488,
+   "indexCount": 14928,
+   "index32": false,
+   "bounds": [
+    [
+     0.019593,
+     1.202436,
+     -0.080516
+    ],
+    [
+     0.127286,
+     1.437515,
+     0.102364
+    ]
+   ],
+   "positions": 3085136,
+   "normals": 3100064,
+   "indices": 3107528,
+   "generated": true
+  }
+ ]
+}

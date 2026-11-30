@@ -1,0 +1,295 @@
+{
+ "source": "BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0. Adapted: subset, merged, simplified, quantised. Lungs generated.",
+ "units": "metres, Y up, +X patient left, +Z anterior",
+ "bin": "detail.bin",
+ "parts": [
+  {
+   "key": "intercostal",
+   "name": "Intercostal muscles",
+   "group": "muscle",
+   "vertexCount": 96165,
+   "indexCount": 182619,
+   "index32": true,
+   "bounds": [
+    [
+     -0.136117,
+     1.089621,
+     -0.096706
+    ],
+    [
+     0.135972,
+     1.443441,
+     0.1092
+    ]
+   ],
+   "positions": 0,
+   "normals": 576992,
+   "indices": 865488,
+   "source": [
+    "FJ1451",
+    "FJ1451M",
+    "FJ1454",
+    "FJ1454M",
+    "FJ1455",
+    "FJ1455M"
+   ]
+  },
+  {
+   "key": "pectoralis",
+   "name": "Pectoralis major and minor",
+   "group": "muscle",
+   "vertexCount": 12192,
+   "indexCount": 37476,
+   "index32": false,
+   "bounds": [
+    [
+     -0.194262,
+     1.182891,
+     -0.019596
+    ],
+    [
+     0.194183,
+     1.413821,
+     0.119353
+    ]
+   ],
+   "positions": 1595964,
+   "normals": 1669116,
+   "indices": 1705692,
+   "source": [
+    "FJ1446",
+    "FJ1446M",
+    "FJ1447",
+    "FJ1447M",
+    "FJ1456",
+    "FJ1456M",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "serratus",
+   "name": "Serratus anterior",
+   "group": "muscle",
+   "vertexCount": 9737,
+   "indexCount": 38970,
+   "index32": false,
+   "bounds": [
+    [
+     -0.144515,
+     1.156271,
+     -0.105255
+    ],
+    [
+     0.144292,
+     1.426491,
+     0.057592
+    ]
+   ],
+   "positions": 1780644,
+   "normals": 1839068,
+   "indices": 1868280,
+   "source": [
+    "FJ1459",
+    "FJ1459M"
+   ]
+  },
+  {
+   "key": "obliques",
+   "name": "External obliques",
+   "group": "muscle",
+   "vertexCount": 17959,
+   "indexCount": 73800,
+   "index32": false,
+   "bounds": [
+    [
+     -0.140823,
+     0.871524,
+     -0.062979
+    ],
+    [
+     0.140682,
+     1.289691,
+     0.118787
+    ]
+   ],
+   "positions": 1946220,
+   "normals": 2053976,
+   "indices": 2107856,
+   "source": [
+    "FJ1452",
+    "FJ1452M"
+   ]
+  },
+  {
+   "key": "transversus",
+   "name": "Transversus thoracis",
+   "group": "muscle",
+   "vertexCount": 6964,
+   "indexCount": 14718,
+   "index32": false,
+   "bounds": [
+    [
+     -0.089574,
+     1.221561,
+     0.055643
+    ],
+    [
+     0.089574,
+     1.366521,
+     0.109521
+    ]
+   ],
+   "positions": 2255456,
+   "normals": 2297240,
+   "indices": 2318132,
+   "source": [
+    "FJ1461",
+    "FJ1461M"
+   ]
+  },
+  {
+   "key": "linea_alba",
+   "name": "Linea alba",
+   "group": "muscle",
+   "vertexCount": 285,
+   "indexCount": 1308,
+   "index32": false,
+   "bounds": [
+    [
+     -0.009112,
+     0.866562,
+     0.012535
+    ],
+    [
+     0.008187,
+     1.255941,
+     0.112121
+    ]
+   ],
+   "positions": 2347568,
+   "normals": 2349280,
+   "indices": 2350136,
+   "source": [
+    "FJ1448"
+   ]
+  },
+  {
+   "key": "disks",
+   "name": "Intervertebral disks",
+   "group": "cartilage",
+   "vertexCount": 35090,
+   "indexCount": 102024,
+   "index32": false,
+   "bounds": [
+    [
+     -0.025253,
+     0.972937,
+     -0.069394
+    ],
+    [
+     0.023861,
+     1.432861,
+     0.015991
+    ]
+   ],
+   "positions": 2352752,
+   "normals": 2563292,
+   "indices": 2668564,
+   "source": [
+    "FJ3203",
+    "FJ3204",
+    "FJ3205",
+    "FJ3206",
+    "FJ3207",
+    "FJ3208",
+    "\u2026"
+   ]
+  },
+  {
+   "key": "intercostal_v",
+   "name": "Intercostal vessels",
+   "group": "artery",
+   "vertexCount": 9435,
+   "indexCount": 54798,
+   "index32": false,
+   "bounds": [
+    [
+     -0.13234,
+     1.086401,
+     -0.092326
+    ],
+    [
+     0.132345,
+     1.424271,
+     0.101096
+    ]
+   ],
+   "positions": 2872612,
+   "normals": 2929224,
+   "indices": 2957532,
+   "source": [
+    "FJ1939",
+    "FJ1950",
+    "FJ1961",
+    "FJ1973",
+    "FJ1974",
+    "FJ1975"
+   ]
+  },
+  {
+   "key": "intercostal_ve",
+   "name": "Intercostal veins",
+   "group": "vein",
+   "vertexCount": 9052,
+   "indexCount": 52308,
+   "index32": false,
+   "bounds": [
+    [
+     -0.132371,
+     1.087521,
+     -0.092039
+    ],
+    [
+     0.132344,
+     1.429081,
+     0.102862
+    ]
+   ],
+   "positions": 3067128,
+   "normals": 3121440,
+   "indices": 3148596,
+   "source": [
+    "FJ1985",
+    "FJ1986",
+    "FJ1991",
+    "FJ1994"
+   ]
+  },
+  {
+   "key": "liver_struct",
+   "name": "Caudate lobe of liver",
+   "group": "organ",
+   "vertexCount": 600,
+   "indexCount": 3528,
+   "index32": false,
+   "bounds": [
+    [
+     -0.033827,
+     1.171961,
+     0.004528
+    ],
+    [
+     0.011258,
+     1.246661,
+     0.040356
+    ]
+   ],
+   "positions": 3253212,
+   "normals": 3256812,
+   "indices": 3258612,
+   "source": [
+    "FJ2816"
+   ]
+  }
+ ]
+}
