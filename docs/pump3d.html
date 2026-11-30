@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D pump · CardiaNova</title>
+  <meta name="description" content="A 3D cutaway of the CardiaNova maglev rotor, driven live by the team's circulation model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <style>
+    .pump-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+    .stage {
+      position: relative; height: min(68vh, 620px); min-height: 380px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    .stage canvas:active { cursor: grabbing; }
+    .labels-layer { position: absolute; inset: 0; pointer-events: none; }
+    .pump-label {
+      font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--text);
+      background: rgba(21, 24, 29, 0.78); padding: 2px 8px; border-radius: 3px; white-space: nowrap;
+      border-left: 3px solid var(--muted);
+    }
+    .pump-label.left { border-left-color: var(--left); }
+    .pump-label.right { border-left-color: var(--right); }
+    .pump-label.quiet { color: var(--muted); font-weight: 400; }
+    .stage-hint { position: absolute; left: 14px; bottom: 10px; color: var(--muted); font-size: 0.82rem; pointer-events: none; }
+    .hud { display: grid; gap: 8px; }
+    .hud .readouts { grid-template-columns: 1fr 1fr; margin: 0; }
+    .transport { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .transport input[type=range] { flex: 1; min-width: 160px; }
+    .transport select, .pump-controls select { width: auto; }
+    .pump-controls { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+    .pump-controls label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+    #h-note { color: var(--warn); min-height: 1.4em; font-size: 0.92rem; margin: 0; }
+    @media (max-width: 980px) { .pump-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .stage-hint { display: none; } .stage { height: 56vh; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="26" height="26">CardiaNova</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Overview</a>
+        <a href="ideas.html">20 ideas</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="pump3d.html" aria-current="page">3D pump</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:36px 0 56px">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Inside the pump</h1>
+    <p class="note" style="font-size:1rem">A cutaway of CardiaNova’s single maglev rotor: the 20 mm left impeller faces the left atrium, the 12.5 mm right impeller faces the right. The same model as the <a href="simulator.html">2D simulator</a> drives every frame: rotor speed, axial shift and the flow through each side. Drag to orbit, scroll to zoom.</p>
+
+    <div class="pump-wrap">
+      <div>
+        <div class="stage" id="stage" aria-label="3D cutaway of the CardiaNova pump"><span class="stage-hint">Rotation slowed 40×. Particle speed follows each side’s flow.</span></div>
+        <div class="transport">
+          <button class="btn" type="button" id="play">Pause</button>
+          <input type="range" id="scrub" min="0" max="360" step="0.1" value="0" aria-label="Simulation time">
+          <label class="note">Playback
+            <select id="speed">
+              <option value="2">2×</option>
+              <option value="8" selected>8×</option>
+              <option value="24">24×</option>
+            </select>
+          </label>
+        </div>
+        <div class="pump-controls">
+          <label>Disturbance at 60 s<select id="scenario"></select></label>
+          <label>Control strategy<select id="balance"></select></label>
+        </div>
+        <p class="note" id="balance-note" hidden style="margin-top:8px">In the feedback strategies the model gives each impeller its own speed, as if they were on separate rotors, so the two impellers can turn at different rates here.</p>
+      </div>
+
+      <aside class="hud panel">
+        <p class="num" id="h-time" style="margin:0">0.0 s</p>
+        <div class="readouts">
+          <div class="readout" id="h-lap"><span class="label">Left atrium</span><span class="value">–</span><span class="unit">mmHg</span></div>
+          <div class="readout" id="h-rap"><span class="label">Right atrium</span><span class="value">–</span><span class="unit">mmHg</span></div>
+          <div class="readout" id="h-ql"><span class="label">Left pump flow</span><span class="value">–</span><span class="unit">L/min</span></div>
+          <div class="readout" id="h-qr"><span class="label">Right pump flow</span><span class="value">–</span><span class="unit">L/min</span></div>
+          <div class="readout" id="h-rpml"><span class="label">Left impeller</span><span class="value">–</span><span class="unit">rpm</span></div>
+          <div class="readout" id="h-rpmr"><span class="label">Right impeller</span><span class="value">–</span><span class="unit">rpm</span></div>
+        </div>
+        <p id="h-note" aria-live="polite"></p>
+        <div id="chart3d"></div>
+        <div class="legend"><span><i style="background:var(--left)"></i>Left atrium</span><span><i style="background:var(--right)"></i>Right atrium</span></div>
+      </aside>
+    </div>
+
+    <section style="border-top:0;padding-bottom:0">
+      <h2 style="font-size:1.4rem">What to try</h2>
+      <ul class="caveats">
+        <li><strong>Power loss with any strategy.</strong> The rotor coasts to a stop and the particles reverse: up to 0.8 L/min leaks backward through each side, and both atrial pressures drift to 7.2 mmHg until power returns at 80 s.</li>
+        <li><strong>SVR ×1.6 with the shared rotor.</strong> The rotor slides toward the right side and hits its 0.5 mm travel limit, so it cannot correct any further; left atrial pressure settles near 15 mmHg.</li>
+        <li><strong>The same disturbance with Eq. 71 as printed.</strong> The left impeller slows to about 2280 rpm when it should speed up, and left atrial pressure ends near 20 mmHg, at the congestion line.</li>
+      </ul>
+      <p class="note">Geometry is schematic, and the axial shift is drawn 6× larger so it is visible. Model values marked as placeholders in <code>cardianova_0d.py</code> are placeholders here too.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>CardiaNova student project by Ativich Vichittragoonthavon. A design concept, not a medical device.</p>
+      <p><a href="https://github.com/ativichkaiau/CardiaNova-Physics-Design">Model source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/pump3d.bundle.js"></script>
+</body>
+</html>
