@@ -40,8 +40,23 @@ All page text, the 20 ideas, their scores and the references live in `docs/conte
 draft in your browser only; download `site.json`, replace `docs/content/site.json` on GitHub and commit,
 and Vercel redeploys. Add `?preview=draft` to any page to see your draft in place.
 
-`docs/pump3d.html` is a 3D cutaway of the rotor driven by the same model. Its script is bundled from
-`site-src/pump3d.js` with Three.js; after editing it, run `npm install && npm run build:3d` and commit
-`docs/assets/pump3d.bundle.js`.
+`docs/pump3d.html` is the 3D lab: eight scenes on one Three.js engine (pump cutaway, exploded device,
+native heart vs CardiaNova, device in the chest, blood flow, full system with driveline and belt, report ideas
+in 3D, and the surgical sequence), with a guided tour and PNG export. Its script is bundled from
+`site-src/lab3d/`; after editing it, run `npm install && npm run build:3d` and commit
+`docs/assets/lab3d.bundle.js`.
+
+The anatomy is BodyParts3D 4.0 (© The Database Center for Life Science, CC BY 4.0), taken from the
+browser-ready copy in [ashemag/human-atlas](https://github.com/ashemag/human-atlas).
+`tools/build_anatomy.py` selects the chest and trunk structures, merges small branches, simplifies and quantises
+them into `docs/assets/anatomy/light.*` (about 3 MB, loaded by default) and `detail.*` (about 3 MB, loaded
+by the High detail button). BodyParts3D has no lung tissue, so the script generates lung shapes that fill the
+real rib cage above the real diaphragm; they are marked as generated wherever they appear.
+
+```bash
+git clone --depth 1 https://github.com/ashemag/human-atlas /tmp/human-atlas
+pip install numpy scipy scikit-image trimesh fast-simplification
+python3 tools/build_anatomy.py /tmp/human-atlas/public/models
+```
 
 Hosting: Vercel serves `docs/` as configured in `vercel.json`. GitHub Pages can also serve it from `/docs` on `main`.
