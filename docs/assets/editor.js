@@ -26,7 +26,7 @@ const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k
 function set(obj, path, v) {
   const keys = path.split('.');
   const last = keys.pop();
-  keys.reduce((o, k) => o[k], obj)[last] = v;
+  keys.reduce((o, k) => (o[k] ??= {}), obj)[last] = v;
 }
 
 // Count leaf values that differ from the published file.
@@ -101,8 +101,14 @@ for (const el of document.querySelectorAll('[data-ipath]')) {
     const p = el.dataset.ipath;
     let v = el.value;
     if (p === 'refs') v = v.split(/[^0-9]+/).filter(Boolean).map(Number);
-    else if (p.startsWith('scores.')) v = v === '' ? 0 : Number(v);
+    else if (p.startsWith('scores.') || p === 'evidence.grade') v = v === '' ? 0 : Number(v);
     set(draft.ideas[cur], p, v);
+    // The evidence score follows the evidence grade
+    if (p === 'evidence.grade') {
+      draft.ideas[cur].scores.evidence = v;
+      const box = document.querySelector('[data-ipath="scores.evidence"]');
+      if (box) box.value = v;
+    }
     if (p === 'title') $('idea-pick').options[cur].textContent = `Idea ${draft.ideas[cur].n}: ${v || '(no title)'}`;
     renderIdeaPreview();
     changed();
@@ -125,6 +131,11 @@ function renderIdeaPreview() {
         <h4>Clinical problem</h4><p>${esc(i.problem)}</p>
         <h4>How it works</h4><p>${esc(i.how)}</p>
         <h4>What to build and test</h4><p>${esc(i.build)}</p>
+        ${i.evidence ? `<div class="evidence" data-grade="${i.evidence.grade}">
+          <h4>Evidence <span class="ev-badge">${i.evidence.grade}/5 · ${esc((draft.evidenceGrades || {})[i.evidence.grade] || '')}</span></h4>
+          <p>${esc(i.evidence.summary || '')}</p>
+          ${i.evidence.gap ? `<p class="ev-gap"><b>Still missing:</b> ${esc(i.evidence.gap)}</p>` : ''}
+        </div>` : ''}
         <div class="scoreline">${i.scores.map((s, k) => `<span>${SCORE_LABELS[SCORE_KEYS[k]]} <b>${s}</b>/5</span>`).join('')}<span>Sources ${(i.refs || []).map((r) => `[${r}]`).join(' ')}</span></div>
       </div>
     </details>`;
@@ -174,6 +185,12 @@ function checks() {
     const missing = (i.refs || []).filter((r) => r < 1 || r > nRefs);
     if (missing.length) out.push(`Idea ${i.n} cites ${missing.map((r) => `[${r}]`).join(', ')}, which ${missing.length > 1 ? 'do' : 'does'} not exist.`);
     if (!(i.refs || []).length) out.push(`Idea ${i.n} cites no sources.`);
+    if (i.evidence) {
+      const cited = [...String(i.evidence.summary || '').matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/\s*,\s*/).map(Number));
+      const bad = cited.filter((r) => r < 1 || r > nRefs);
+      if (bad.length) out.push(`Idea ${i.n}'s evidence cites ${bad.map((r) => `[${r}]`).join(', ')}, which ${bad.length > 1 ? 'do' : 'does'} not exist.`);
+      if (i.evidence.grade !== i.scores.evidence) out.push(`Idea ${i.n}: the evidence score (${i.scores.evidence}) does not match its evidence grade (${i.evidence.grade}).`);
+    }
   }
   draft.references.forEach((r, k) => { if (!r.trim()) out.push(`Reference ${k + 1} is empty.`); });
   return out;

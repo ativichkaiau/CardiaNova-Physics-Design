@@ -73,6 +73,18 @@
           <label class="field">How it works<textarea rows="4" data-ipath="how"></textarea></label>
           <label class="field">What to build and test<textarea rows="3" data-ipath="build"></textarea></label>
           <label class="field">Sources (reference numbers, separated by commas)<input type="text" data-ipath="refs" inputmode="numeric" placeholder="2, 3, 4"></label>
+          <fieldset class="scores">
+            <legend>Published evidence</legend>
+            <label class="field">Evidence grade (also sets the evidence score)<select data-ipath="evidence.grade">
+              <option value="5">5 · Direct RCT or SRMA in pump patients</option>
+              <option value="4">4 · Indirect RCT or SRMA, similar population</option>
+              <option value="3">3 · Cohort or pilot data</option>
+              <option value="2">2 · Bench, animal or case series</option>
+              <option value="1">1 · Expert opinion</option>
+            </select></label>
+            <label class="field">Key studies (write [n] to cite a reference)<textarea rows="4" data-ipath="evidence.summary"></textarea></label>
+            <label class="field">Still missing<textarea rows="2" data-ipath="evidence.gap"></textarea></label>
+          </fieldset>
           <h3 class="preview-label">Preview</h3>
           <div class="idea-list" id="idea-preview"></div>
         </section>

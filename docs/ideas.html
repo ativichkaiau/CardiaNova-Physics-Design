@@ -27,7 +27,7 @@
 
   <main class="wrap" style="padding:40px 0 64px">
     <h1 style="font-size:clamp(2rem,4vw,3rem)">20 ideas for a two-chamber total artificial heart</h1>
-    <p class="note" style="font-size:1rem">Each idea is tied to a number from the team’s model or literature review. Open a card to see the clinical problem, how the idea works, and what the team would build and test. The five purple scores make up TwinBalance.</p>
+    <p class="note" style="font-size:1rem">Each idea is tied to a number from the team’s model or literature review. Open a card to see the clinical problem, how the idea works, what the team would build and test, and how strong the published evidence is. The five purple scores make up TwinBalance.</p>
 
     <div class="filters" id="f-domain" role="group" aria-label="Filter by area"><span class="label">Area</span></div>
     <div class="filters" id="f-horizon" role="group" aria-label="Filter by horizon">
@@ -40,6 +40,17 @@
       <button class="chip" type="button" data-sort="n" aria-pressed="true">By number</button>
       <button class="chip" type="button" data-sort="score" aria-pressed="false">By score</button>
     </div>
+    <details class="rubric">
+      <summary>How the evidence score is graded</summary>
+      <ol class="rubric-list">
+        <li value="5"><b>Direct RCT or SRMA</b>: a randomized trial or meta-analysis in heart-pump (MCS/TAH) patients that tests the idea’s mechanism.</li>
+        <li value="4"><b>Indirect RCT or SRMA</b>: trials or meta-analyses in a similar population (heart failure, surgery, implanted devices), plus supporting pump data.</li>
+        <li value="3"><b>Cohort or pilot data</b>: observational, registry or small pilot studies in pump patients.</li>
+        <li value="2"><b>Bench, animal or case series</b> only.</li>
+        <li value="1"><b>Expert opinion</b> or standards only.</li>
+      </ol>
+      <p class="note">Graded December 2026 from the best study that bears on each idea. The evidence score carries 15% of the weighted total.</p>
+    </details>
     <p class="note" id="count" aria-live="polite"></p>
     <div class="idea-list" id="ideas"></div>
   </main>
@@ -52,7 +63,7 @@
   </footer>
 
   <script type="module">
-    import { IDEAS, DOMAINS, SCORE_KEYS, SCORE_LABELS, applyContent } from './assets/ideas.js';
+    import { IDEAS, DOMAINS, SCORE_KEYS, SCORE_LABELS, CONTENT, applyContent } from './assets/ideas.js';
     applyContent();
     const LABELS = SCORE_KEYS.map((k) => SCORE_LABELS[k]);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -65,6 +76,15 @@
       + Object.entries(DOMAINS).map(([k, v]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="false">${v}</button>`).join(''));
 
     const refLinks = (refs) => refs.map((r) => `<a href="references.html#ref-${r}">[${r}]</a>`).join(' ');
+    // Citation numbers in evidence text become links to the reference list
+    const cite = (text) => esc(text).replace(/\[(\d+(?:[,–-]\s*\d+)*)\]/g, (m, inner) => '[' + inner.split(/\s*,\s*/).map((r) => `<a href="references.html#ref-${r}">${r}</a>`).join(', ') + ']');
+    const GRADES = CONTENT.evidenceGrades || {};
+    const evidence = (i) => !i.evidence ? '' : `
+            <div class="evidence" data-grade="${i.evidence.grade}">
+              <h4>Evidence <span class="ev-badge">${i.evidence.grade}/5 · ${esc(GRADES[i.evidence.grade] || '')}</span></h4>
+              <p>${cite(i.evidence.summary)}</p>
+              ${i.evidence.gap ? `<p class="ev-gap"><b>Still missing:</b> ${cite(i.evidence.gap)}</p>` : ''}
+            </div>`;
 
     function render() {
       let list = IDEAS.filter((i) => (state.domain === 'all' || i.domain === state.domain)
@@ -83,6 +103,7 @@
             <h4>Clinical problem</h4><p>${esc(i.problem)}</p>
             <h4>How it works</h4><p>${esc(i.how)}</p>
             <h4>What to build and test</h4><p>${esc(i.build)}</p>
+${evidence(i)}
             <div class="scoreline">${i.scores.map((s, k) => `<span>${LABELS[k]} <b>${s}</b>/5</span>`).join('')}<span>Sources ${refLinks(i.refs)}</span></div>
           </div>
         </details>`).join('');
