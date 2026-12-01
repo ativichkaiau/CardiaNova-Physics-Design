@@ -1,6 +1,7 @@
 // Content editor for docs/content/site.json.
 // Everything stays in this browser (localStorage) until the downloaded file is committed to GitHub.
 import { CONTENT, DRAFT_KEY, SCORE_KEYS, SCORE_LABELS, ideasFrom, normalisedWeights } from './ideas.js';
+import { physicsBlock } from './physics.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -16,6 +17,17 @@ try {
   if (raw) { draft = JSON.parse(raw); restored = true; }
 } catch { storageOk = false; }
 if (!draft || !Array.isArray(draft.ideas)) { draft = clone(published); restored = false; }
+// A draft saved before a site update lacks the newer fields: fill them in from the published file.
+for (const k of ['evidenceGrades', 'physicsTags']) if (published[k] && !draft[k]) draft[k] = clone(published[k]);
+if (draft.references.length < published.references.length
+  && draft.references.every((r, i) => r === published.references[i])) {
+  draft.references.push(...published.references.slice(draft.references.length));
+}
+for (const idea of draft.ideas) {
+  const pub = published.ideas.find((i) => i.n === idea.n);
+  if (!pub) continue;
+  for (const k of ['evidence', 'physics']) if (pub[k] && !idea[k]) idea[k] = clone(pub[k]);
+}
 
 let savedAt = null;
 function save() {
@@ -86,6 +98,39 @@ function renderPicker() {
   $('idea-pick').innerHTML = draft.ideas.map((i, k) => `<option value="${k}">Idea ${i.n}: ${esc(i.title || '(no title)')}</option>`).join('');
   $('idea-pick').value = String(cur);
 }
+// ---- physics fields: plain-text forms of idea.physics
+const TAGS = ['model', 'placeholder', 'assumed', 'literature'];
+const eqsToText = (eqs) => (eqs || []).map((e) => `${e.tex}\n${e.plain || ''}`.trimEnd()).join('\n\n');
+const textToEqs = (t) => t.split(/\n\s*\n/).map((b) => b.split('\n')).filter((l) => l[0].trim())
+  .map(([tex, ...rest]) => ({ tex: tex.trim(), plain: rest.join(' ').trim() }));
+const paramsToText = (ps) => (ps || []).map((p) => `${p.sym} = ${p.value}${p.tag ? ` [${p.tag}${p.ref ? ` ${p.ref}` : ''}]` : ''}`).join('\n');
+const textToParams = (t) => t.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+  const m = l.match(/^(.+?)\s*=\s*(.+?)\s*(?:\[(\w+)(?:\s+(\d+))?\])?$/);
+  if (!m) return { sym: l, value: '', tag: 'assumed' };
+  const p = { sym: m[1], value: m[2], tag: TAGS.includes(m[3]) ? m[3] : 'assumed' };
+  if (m[4]) p.ref = Number(m[4]);
+  return p;
+});
+function fillPhysics() {
+  const ph = draft.ideas[cur].physics || {};
+  $('ph-eqs').value = eqsToText(ph.equations);
+  $('ph-worked').value = ph.worked || '';
+  $('ph-params').value = paramsToText(ph.params);
+}
+for (const [id, apply] of [
+  ['ph-eqs', (ph, v) => { ph.equations = textToEqs(v); }],
+  ['ph-worked', (ph, v) => { ph.worked = v; }],
+  ['ph-params', (ph, v) => { ph.params = textToParams(v); }],
+]) {
+  $(id).addEventListener('input', () => {
+    const idea = draft.ideas[cur];
+    idea.physics ||= { equations: [], worked: '', params: [], refs: [] };
+    apply(idea.physics, $(id).value);
+    renderIdeaPreview();
+    changed();
+  });
+}
+
 function fillIdea() {
   const idea = draft.ideas[cur];
   for (const el of document.querySelectorAll('[data-ipath]')) {
@@ -93,6 +138,7 @@ function fillIdea() {
     const v = get(idea, p);
     el.value = p === 'refs' ? (v || []).join(', ') : (v ?? '');
   }
+  fillPhysics();
   renderIdeaPreview();
 }
 $('idea-pick').addEventListener('change', () => { cur = +$('idea-pick').value; fillIdea(); });
@@ -136,6 +182,7 @@ function renderIdeaPreview() {
           <p>${esc(i.evidence.summary || '')}</p>
           ${i.evidence.gap ? `<p class="ev-gap"><b>Still missing:</b> ${esc(i.evidence.gap)}</p>` : ''}
         </div>` : ''}
+        ${physicsBlock(i.physics, { tags: draft.physicsTags || {} })}
         <div class="scoreline">${i.scores.map((s, k) => `<span>${SCORE_LABELS[SCORE_KEYS[k]]} <b>${s}</b>/5</span>`).join('')}<span>Sources ${(i.refs || []).map((r) => `[${r}]`).join(' ')}</span></div>
       </div>
     </details>`;
@@ -191,6 +238,24 @@ function checks() {
       if (bad.length) out.push(`Idea ${i.n}'s evidence cites ${bad.map((r) => `[${r}]`).join(', ')}, which ${bad.length > 1 ? 'do' : 'does'} not exist.`);
       if (i.evidence.grade !== i.scores.evidence) out.push(`Idea ${i.n}: the evidence score (${i.scores.evidence}) does not match its evidence grade (${i.evidence.grade}).`);
     }
+  }
+  for (const i of draft.ideas) {
+    const ph = i.physics;
+    if (!ph) continue;
+    (ph.equations || []).forEach((e, k) => {
+      try { globalThis.katex?.renderToString(e.tex, { throwOnError: true, strict: 'ignore' }); } catch (err) {
+        out.push(`Idea ${i.n}, equation ${k + 1}: ${err.message.replace(/^KaTeX parse error: /, '')}`);
+      }
+    });
+    for (const m of String(ph.worked || '').matchAll(/\$([^$]+)\$/g)) {
+      try { globalThis.katex?.renderToString(m[1], { throwOnError: true, strict: 'ignore' }); } catch (err) {
+        out.push(`Idea ${i.n}, worked example: ${err.message.replace(/^KaTeX parse error: /, '')}`);
+      }
+    }
+    if ((String(ph.worked || '').match(/\$/g) || []).length % 2) out.push(`Idea ${i.n}: the worked example has an unmatched $.`);
+    const cited = [...String(ph.worked || '').matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/\s*,\s*/).map(Number));
+    const bad = cited.filter((r) => r < 1 || r > nRefs);
+    if (bad.length) out.push(`Idea ${i.n}'s physics cites ${bad.map((r) => `[${r}]`).join(', ')}, which ${bad.length > 1 ? 'do' : 'does'} not exist.`);
   }
   draft.references.forEach((r, k) => { if (!r.trim()) out.push(`Reference ${k + 1} is empty.`); });
   return out;

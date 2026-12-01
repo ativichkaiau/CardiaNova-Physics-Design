@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
@@ -27,7 +28,7 @@
 
   <main class="wrap" style="padding:40px 0 64px">
     <h1 style="font-size:clamp(2rem,4vw,3rem)">20 ideas for a two-chamber total artificial heart</h1>
-    <p class="note" style="font-size:1rem">Each idea is tied to a number from the team’s model or literature review. Open a card to see the clinical problem, how the idea works, what the team would build and test, and how strong the published evidence is. The five purple scores make up TwinBalance.</p>
+    <p class="note" style="font-size:1rem">Each idea is tied to a number from the team’s model or literature review. Open a card to see the clinical problem, how the idea works, what the team would build and test, how strong the published evidence is, and the physics behind it, worked through with the CardiaNova model's own numbers. The five purple scores make up TwinBalance.</p>
 
     <div class="filters" id="f-domain" role="group" aria-label="Filter by area"><span class="label">Area</span></div>
     <div class="filters" id="f-horizon" role="group" aria-label="Filter by horizon">
@@ -62,8 +63,10 @@
     </div>
   </footer>
 
+  <script defer src="assets/katex/katex.min.js"></script>
   <script type="module">
     import { IDEAS, DOMAINS, SCORE_KEYS, SCORE_LABELS, CONTENT, applyContent } from './assets/ideas.js';
+    import { physicsBlock } from './assets/physics.js';
     applyContent();
     const LABELS = SCORE_KEYS.map((k) => SCORE_LABELS[k]);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -104,6 +107,7 @@
             <h4>How it works</h4><p>${esc(i.how)}</p>
             <h4>What to build and test</h4><p>${esc(i.build)}</p>
 ${evidence(i)}
+${physicsBlock(i.physics, { refHref: (r) => `references.html#ref-${r}`, tags: CONTENT.physicsTags || {} })}
             <div class="scoreline">${i.scores.map((s, k) => `<span>${LABELS[k]} <b>${s}</b>/5</span>`).join('')}<span>Sources ${refLinks(i.refs)}</span></div>
           </div>
         </details>`).join('');
