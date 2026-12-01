@@ -32,6 +32,21 @@ python3 cardianova_lab.py --json > /tmp/lab.json && node tools/check_js_model.mj
 
 The simulator has four tabs: left–right balance, the bearing observer, the digital twin and the clot alert.
 The lab tabs run `docs/assets/lab.js`, a port of `cardianova_lab.py`; the second command above checks they agree.
+Each tab has an "Equations behind this tab" panel (`docs/assets/sim-equations.js`) that substitutes the current
+slider values into the model's equations.
+
+### Physics behind the ideas
+
+Every idea card has a Physics block: governing equations, a plain-English line under each, a worked example and
+the parameters it used, each tagged `model`, `placeholder` (marked PLACEHOLDER in `cardianova_0d.py`), `assumed`
+(not in the model) or `literature`. The worked numbers come from the model itself:
+
+```bash
+python3 tools/physics.py --check   # print the 20 worked examples
+python3 tools/physics.py           # write them into docs/content/site.json (rerun after changing the model)
+```
+
+Equations render with KaTeX, vendored in `docs/assets/katex` (`npm run vendor:katex` refreshes it).
 
 ### Editing the text
 

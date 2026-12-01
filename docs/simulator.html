@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
@@ -86,6 +87,11 @@
           <p class="status" id="summary"></p>
           <p class="note">Pressures in mmHg, flow in L/min. Green is inside the window, amber is close to a limit, red is past it: congestion above 20 mmHg left or 15 mmHg right, suction below 1 mmHg.</p>
         </div>
+        <details class="chart-card eq-panel" open>
+          <summary>Equations behind this tab</summary>
+          <p class="note" style="margin:6px 0 0">Numbers update as you change the controls.</p>
+          <div id="eq-balance"></div>
+        </details>
       </div>
     </div>
 
@@ -122,6 +128,11 @@
           <div class="chart-card"><div id="ob-err"></div></div>
           <div class="chart-card"><table class="results"><thead><tr><th>After the disturbance</th><th>Value</th><th>Gate A target</th></tr></thead><tbody id="ob-results"></tbody></table>
             <p class="status" id="ob-summary"></p></div>
+        <details class="chart-card eq-panel" open>
+          <summary>Equations behind this tab</summary>
+          <p class="note" style="margin:6px 0 0">Numbers update as you change the controls.</p>
+          <div id="eq-observer"></div>
+        </details>
         </div>
       </div>
     </div>
@@ -145,6 +156,11 @@
           <div class="chart-card"><div id="tw-dv-chart"></div></div>
           <div class="chart-card"><table class="results"><thead><tr><th>Parameter</th><th>Hidden</th><th>Twin</th><th>Error</th></tr></thead><tbody id="tw-results"></tbody></table>
             <p class="status" id="tw-summary"></p></div>
+        <details class="chart-card eq-panel" open>
+          <summary>Equations behind this tab</summary>
+          <p class="note" style="margin:6px 0 0">Numbers update as you change the controls.</p>
+          <div id="eq-twin"></div>
+        </details>
         </div>
       </div>
     </div>
@@ -173,6 +189,11 @@
           <div class="chart-card"><div id="cl-flow-chart"></div></div>
           <div class="chart-card"><table class="results"><thead><tr><th>Event</th><th>Time (s)</th><th>After the deposit starts</th><th>Warning before flow drops</th></tr></thead><tbody id="cl-results"></tbody></table>
             <p class="status" id="cl-summary"></p></div>
+        <details class="chart-card eq-panel" open>
+          <summary>Equations behind this tab</summary>
+          <p class="note" style="margin:6px 0 0">Numbers update as you change the controls.</p>
+          <div id="eq-clot"></div>
+        </details>
         </div>
       </div>
     </div>
@@ -185,12 +206,14 @@
     </div>
   </footer>
 
+  <script defer src="assets/katex/katex.min.js"></script>
   <script type="module" src="assets/sim-lab.js"></script>
   <script type="module">
     import {
       Balance, BALANCE_LABEL, LAP_CONGESTION, RAP_CONGESTION, SCENARIOS, T0, build, growthRate, metrics, scenario, simulate, step,
     } from './assets/model.js';
     import { lineChart } from './assets/chart.js';
+    import { balanceEquations } from './assets/sim-equations.js';
 
     const COLORS = { none: '#9aa3ae', axial: '#4fd1c5', speed: '#b07cff', printed: '#ff4f5e', pi: '#ff7ac6' };
     const ORDER = ['none', 'axial', 'speed', 'printed', 'pi'];
@@ -291,6 +314,11 @@
         <td class="${mt.suction_s > 0 ? 'bad' : 'good'}">${mt.suction_s.toFixed(1)}</td></tr>`).join('');
 
       const { b, mt } = runs.find((x) => x.b === chosen) || runs[0];
+      {
+        const cm = build(chosen, { device: { K_bal_rpm_per_mmhg: k } });
+        const cr = (runs.find((x) => x.b === chosen) || runs[0]).r;
+        $('eq-balance').innerHTML = balanceEquations({ model: cm, run: cr, scenario: sc, strategy: chosen, k, growth: growthRate(cm) });
+      }
       const NAME = { none: 'fixed speed', axial: 'the shared rotor and axial shift', speed: 'LAP feedback', printed: 'Eq. 71 as printed', pi: 'PI control' };
       const bits = [`With ${NAME[b]}, left atrial pressure ranges from ${mt.LAP_min.toFixed(1)} to ${mt.LAP_max.toFixed(1)} mmHg and ends at ${mt.LAP_end.toFixed(1)}.`];
       if (mt.LAP_max > LAP_CONGESTION) bits.push('It crosses the congestion line, so the lungs would flood.');

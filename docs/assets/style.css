@@ -476,3 +476,26 @@ table.compare td, table.compare th { text-align: left !important; vertical-align
 .tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--best); }
 [role='tabpanel'] { padding-top: 24px; }
 .panel h2 { font-size: 1.05rem; }
+
+/* Physics block on idea cards */
+.physics { margin: 18px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--line) 18%, transparent); }
+.physics h4 { margin-top: 0; }
+.eq { margin: 10px 0 12px; }
+.eq-tex { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.eq-tex .katex-display { margin: 0.3em 0; text-align: left; }
+.eq-tex .katex-display > .katex { text-align: left; }
+.eq-plain { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+.worked { margin: 12px 0 8px; }
+.worked .katex { font-size: 1.02em; }
+.params { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 0.85rem; }
+.param { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+.param .p-sym { color: var(--text); font-weight: 500; }
+.p-tag { margin-left: 4px; font-size: 0.75rem; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); }
+.param.flag { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+.p-tag.tag-placeholder, .p-tag.tag-assumed { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.p-tag.tag-literature { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, transparent); }
+.tex-error { color: var(--bad); }
+/* Live equations on the simulator */
+.eq-panel { margin-top: 18px; }
+.eq-panel summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; }
+.eq-panel .eq-live { color: var(--muted); font-size: 0.93rem; }

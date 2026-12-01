@@ -70,6 +70,44 @@
           2,
           47
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "d_{\\min}=\\min_{\\mathbf{x}\\in\\partial\\Omega_{\\text{device}}}\\phi_{\\text{patient}}(\\mathbf{x})\\;\\ge\\;\\delta",
+            "plain": "The device fits if its closest point stays at least a margin δ away from every structure in the segmented CT (φ is the signed distance to the patient's anatomy)."
+          },
+          {
+            "tex": "Re=\\frac{4\\rho Q}{\\pi\\mu D},\\qquad \\Delta P=\\frac{128\\,\\mu L Q}{\\pi D^{4}}",
+            "plain": "Flow in a graft stays laminar below Re ≈ 2,300, and in laminar flow the pressure lost grows only in proportion to graft length."
+          }
+        ],
+        "worked": "At the left outflow ($Q=5.10$ L/min, $D=14$ mm) $Re\\approx2,341$, laminar but close to transition. The extra 4.2 cm of graft that the BiVACOR fitting study found between port and pulmonary artery [2] costs only $\\Delta P\\approx0.10$ mmHg. So graft length is hydraulically cheap: the fit verdict should be driven by clearance and port angle (kinking), not length.",
+        "params": [
+          {
+            "sym": "Q",
+            "value": "5.10 L/min",
+            "tag": "model"
+          },
+          {
+            "sym": "D",
+            "value": "14 mm",
+            "tag": "assumed"
+          },
+          {
+            "sym": "μ",
+            "value": "3.5 mPa·s",
+            "tag": "assumed"
+          },
+          {
+            "sym": "ρ",
+            "value": "1,060 kg/m³",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          2
+        ]
       }
     },
     {
@@ -101,6 +139,42 @@
           6,
           46
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "F_p=p\\,\\frac{\\pi D^{2}}{4},\\qquad p_{\\max}=a_L\\,\\omega_{\\max}^{2}",
+            "plain": "Blood pressure pushes the connector apart with a force equal to pressure times bore area; the worst case is the pump's shut-off head at top speed (outlet blocked)."
+          },
+          {
+            "tex": "F_{\\text{lock}}\\;\\ge\\;SF\\,(F_{p,\\max}+F_{\\text{tug}})",
+            "plain": "The lock must hold a safety factor above the worst pressure force plus any surgical tug."
+          }
+        ],
+        "worked": "At MAP 95 mmHg a 14 mm connector carries $F_p=1.95$ N. The worst case is the left impeller's shut-off head at 3,600 rpm: $p_{\\max}=0.00189\\times377^2=269$ mmHg, giving $F_{p,\\max}=5.52$ N. With $SF=4$ and no tug the lock needs about 22 N, a target for the bench pull-off test.",
+        "params": [
+          {
+            "sym": "a_L",
+            "value": "0.00189 mmHg/(rad/s)²",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "ω_max",
+            "value": "3,600 rpm",
+            "tag": "model"
+          },
+          {
+            "sym": "D",
+            "value": "14 mm",
+            "tag": "assumed"
+          },
+          {
+            "sym": "SF",
+            "value": "4",
+            "tag": "assumed"
+          }
+        ],
+        "refs": []
       }
     },
     {
@@ -122,7 +196,8 @@
       "refs": [
         7,
         8,
-        48
+        48,
+        72
       ],
       "evidence": {
         "grade": 3,
@@ -131,6 +206,31 @@
         "refs": [
           7,
           48
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\frac{F}{w}=\\frac{G}{1-\\cos\\theta}",
+            "plain": "The force to peel tissue off a graft, per unit width, equals the adhesion energy G divided by (1 − cos of the peel angle) (Kendall, inextensible limit)."
+          }
+        ],
+        "worked": "The wrap works by lowering $G$: halve the adhesion energy and the dissection force halves. The angle matters as much: a 30° peel needs $1/(1-\\cos 30^\\circ)=7.5\\times$ the force of a 90° peel ($1/(1-0)=1$). So the explant tools should lift tissue steeply off the wrap. $G$ for scar on ePTFE is not yet measured; that is the bench test.",
+        "params": [
+          {
+            "sym": "G",
+            "value": "not measured",
+            "tag": "assumed"
+          },
+          {
+            "sym": "θ",
+            "value": "30° vs 90°",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          72,
+          7
         ]
       }
     },
@@ -166,6 +266,40 @@
           49,
           50
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "F_{\\text{exit}}=F_{\\text{tug}}\\,\\frac{k_{\\text{skin}}}{k_{\\text{skin}}+k_{\\text{anchor}}}",
+            "plain": "The anchor and the skin share a tug like two springs side by side; the stiffer anchor takes most of the load off the exit site."
+          },
+          {
+            "tex": "EI=E\\,\\frac{\\pi\\left(d_o^{4}-d_i^{4}\\right)}{64}",
+            "plain": "Cable bending stiffness rises with the fourth power of its diameter, so a thinner cable moves the exit site far less."
+          }
+        ],
+        "worked": "With an anchor four times stiffer than the skin path, the exit site feels $1/5$ of each tug: 20 N becomes 4 N. Cutting a solid driveline from 6.0 to 4.5 mm leaves $(4.5/6)^4=0.32$ of its bending stiffness, about 68% less; a meta-analysis tied stiffer drivelines to more infection [49].",
+        "params": [
+          {
+            "sym": "k_anchor/k_skin",
+            "value": "4",
+            "tag": "assumed"
+          },
+          {
+            "sym": "F_tug",
+            "value": "20 N",
+            "tag": "assumed"
+          },
+          {
+            "sym": "d_o",
+            "value": "6.0 → 4.5 mm",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          49,
+          11
+        ]
       }
     },
     {
@@ -189,7 +323,8 @@
         13,
         51,
         52,
-        53
+        53,
+        77
       ],
       "evidence": {
         "grade": 3,
@@ -199,6 +334,46 @@
           51,
           52,
           53
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "W=\\varepsilon\\sigma T^{4}\\;\\Rightarrow\\;\\frac{\\Delta W}{W}=4\\,\\frac{\\Delta T}{T}",
+            "plain": "Infrared cameras read emitted power, which rises with the fourth power of skin temperature, so a small warm spot gives a small but measurable signal."
+          },
+          {
+            "tex": "\\mathbf{M}=\\arg\\min_{\\mathbf{M}}\\sum_{j=1}^{24}\\big\\lVert \\mathbf{M}\\,\\mathbf{c}^{\\text{meas}}_j-\\mathbf{c}^{\\text{ref}}_j\\big\\rVert^{2}",
+            "plain": "The colour card's 24 known patches fix a 3 × 3 colour-correction matrix, so redness is compared under the same lighting every week."
+          }
+        ],
+        "worked": "Skin ($\\varepsilon\\approx0.98$ [77]) at 34 °C is 307 K. A 1 K rise raises emitted power by $4/307=1.3\\%$. A phone thermal camera with 0.1 K noise (NETD) would see that rise at about 10 times its noise. The colour fit has 72 equations (24 patches × RGB) for 9 unknowns, so it stays well determined even with a few patches in shadow.",
+        "params": [
+          {
+            "sym": "ε",
+            "value": "0.98",
+            "tag": "literature",
+            "ref": 77
+          },
+          {
+            "sym": "T",
+            "value": "34 °C",
+            "tag": "assumed"
+          },
+          {
+            "sym": "NETD",
+            "value": "0.1 K",
+            "tag": "assumed"
+          },
+          {
+            "sym": "ΔT alert",
+            "value": "1 K",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          77,
+          13
         ]
       }
     },
@@ -220,13 +395,63 @@
       "build": "A one-page checklist with owners, CFD calibrated on the FDA benchmark pump, and the right impeller tested as hard as the left.",
       "refs": [
         14,
-        54
+        54,
+        70
       ],
       "evidence": {
         "grade": 5,
         "summary": "MOMENTUM 3 (RCT, 1,028 patients): a maglev pump with wide blood gaps beat an axial pump on 2-year survival free of disabling stroke or reoperation (76.9% vs 64.8%; RR 0.84, 95% CI 0.78–0.91), with pump replacement 2.3% vs 11.3% and any stroke 9.9% vs 19.4% [54].",
         "gap": "The gate thresholds (gap ≥ 1.0 mm, residence < 600 ms) still need checking against in-vivo results.",
         "refs": [
+          54
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\tau=\\mu\\,\\frac{\\omega r}{h}",
+            "plain": "In the gap between spinning rotor and housing, shear stress is blood viscosity times wall speed divided by gap width (Couette flow)."
+          },
+          {
+            "tex": "HI(\\%)=3.62\\times10^{-5}\\,t^{0.785}\\,\\tau^{2.416}",
+            "plain": "Red-cell damage grows steeply with shear (power 2.4) and more slowly with exposure time (power 0.8) (Giersiepen; t in s, τ in Pa)."
+          },
+          {
+            "tex": "NIH=\\frac{100\\,\\Delta\\text{fHb}\\,V\\,(1-\\text{Hct})}{Q\\,\\Delta t}",
+            "plain": "The blood-loop test reports free haemoglobin per 100 L pumped; the gate is NIH < 0.01 g/100 L (ASTM F1841)."
+          }
+        ],
+        "worked": "At the rim ($r_2=20$ mm) and 2,435 rpm the wall moves at $U=5.10$ m/s. A 1.0 mm gap gives $\\tau=17.8$ Pa and, over the 600 ms gate, $HI=0.0256\\%$ per pass. Narrow the gap to 0.3 mm and $\\tau=59.5$ Pa, $HI=0.470\\%$: 18× more damage. That ratio is why the gate sets gap ≥ 1.0 mm; read the absolute HI with caution, since the power law was fitted to short exposures. Couette shear is also a floor: CFD adds secondary-flow peaks.",
+        "params": [
+          {
+            "sym": "r_2",
+            "value": "20 mm",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "ω",
+            "value": "2,435 rpm",
+            "tag": "model"
+          },
+          {
+            "sym": "μ",
+            "value": "3.5 mPa·s",
+            "tag": "assumed"
+          },
+          {
+            "sym": "h",
+            "value": "1.0 mm (gate)",
+            "tag": "model"
+          },
+          {
+            "sym": "t",
+            "value": "600 ms (gate)",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          70,
+          14,
           54
         ]
       }
@@ -261,6 +486,45 @@
           15,
           54,
           55
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "H_0=a\\,\\omega^{2}\\;\\Rightarrow\\;\\frac{\\Delta H_0}{H_0}=(1+s)^{2}-1",
+            "plain": "Pump head rises with speed squared, so a modest speed pulse gives a much larger pressure pulse."
+          },
+          {
+            "tex": "\\Delta V=\\pi r^{2}\\,\\Delta x,\\qquad c(n)=e^{-n}",
+            "plain": "Each axial stroke sweeps a volume of fluid out of the gap; in a perfectly mixed pocket the old blood left after n volume exchanges is e^−n."
+          }
+        ],
+        "worked": "At 2,435 rpm the left shut-off head is $H_0=123.0$ mmHg. A 15% speed pulse adds $(1.15^2-1)=32.2\\%$, about 39.7 mmHg. A ±0.2 mm axial stroke over a 20 mm radius sweeps $\\Delta V=0.50$ mL per stroke. A perfectly mixed pocket needs $\\ln 100=4.6$ volumes for 99% washout; HeartMate 3 needs only 2.1–2.5 [15], close to plug flow. The pulse is a way to keep CardiaNova's gaps nearer plug flow too.",
+        "params": [
+          {
+            "sym": "a_L",
+            "value": "0.00189 mmHg/(rad/s)²",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "s",
+            "value": "15%",
+            "tag": "assumed"
+          },
+          {
+            "sym": "Δx",
+            "value": "±0.2 mm",
+            "tag": "assumed"
+          },
+          {
+            "sym": "r",
+            "value": "20 mm",
+            "tag": "placeholder"
+          }
+        ],
+        "refs": [
+          15,
+          54
         ]
       }
     },
@@ -297,6 +561,51 @@
           29,
           56
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "F_u=m\\,e\\,\\omega^{2},\\qquad x=\\frac{F_u}{k_r}\\quad(\\omega\\ll\\omega_{\\text{crit}})",
+            "plain": "A deposit of mass m sitting e off-centre pulls the rotor round once per turn; the bearing lets the rotor orbit by force over stiffness."
+          },
+          {
+            "tex": "P_{\\text{motor}}=\\frac{P_{\\text{hyd}}}{\\eta}+P_{\\text{fixed}}\\Big(\\frac{\\omega}{\\omega_0}\\Big)^{2}+P_{\\text{dep}}",
+            "plain": "Motor power is pumping power over efficiency, plus fixed losses, plus the deposit's extra drag."
+          }
+        ],
+        "worked": "The signature appears at the rotation frequency $f_1=40.6$ Hz. The model's full deposit adds a 6 µm orbit; with $k_r=20$ N/mm that is $F_u=0.12$ N, or about 123 mg sitting 15 mm off-axis. In the clot lab the vibration alert fires at 40 s after the deposit starts and the power alert at 110 s, so vibration warns 70 s earlier (time is compressed).",
+        "params": [
+          {
+            "sym": "ω",
+            "value": "2,435 rpm",
+            "tag": "model"
+          },
+          {
+            "sym": "Δx_dep",
+            "value": "6 µm",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "k_r",
+            "value": "20 N/mm",
+            "tag": "assumed"
+          },
+          {
+            "sym": "η",
+            "value": "0.30",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "P_fixed",
+            "value": "2 W",
+            "tag": "placeholder"
+          }
+        ],
+        "refs": [
+          16,
+          29,
+          17
+        ]
       }
     },
     {
@@ -316,12 +625,14 @@
       "how": "The two impellers push the rotor in opposite directions, so the bearing current and the rotor’s displacement act as a force gauge for LAP − RAP. A Kalman filter estimates Q_L, Q_R and LAP − RAP; a fast axial loop corrects up to about ±0.4 L/min, and a slower speed trim handles the rest.",
       "build": "Add a bearing-force model to cardianova_0d.py, aim for under 2 mmHg estimation error across SVR/PVR sweeps, then validate against real atrial transducers.",
       "refs": [
+        16,
         19,
         20,
         21,
         44,
         57,
-        58
+        58,
+        75
       ],
       "evidence": {
         "grade": 3,
@@ -331,6 +642,51 @@
           44,
           57,
           58
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "F_{\\text{mag}}=k_i\\,i-k_x\\,x,\\qquad F_{\\text{hyd}}\\approx A_{\\text{eff}}\\,(\\text{LAP}-\\text{RAP}-\\Delta P_0)",
+            "plain": "The magnetic bearing force is linear in coil current and rotor position; at rest it equals the net hydraulic push, which tracks LAP − RAP."
+          },
+          {
+            "tex": "x=G_x\\,(\\text{LAP}-\\text{RAP}-\\Delta P_0),\\qquad a_R'=a_R\\,(1-\\kappa x)",
+            "plain": "The rotor shifts in proportion to the imbalance and the shift narrows the right impeller's aperture, cutting right output (report Eqs. 235–236)."
+          },
+          {
+            "tex": "\\widehat{\\Delta P}=\\Delta P_0+\\frac{k_i\\,i-k_x\\,x}{A_{\\text{eff}}}",
+            "plain": "Read the current and position, and you have an estimate of LAP − RAP with no pressure sensor."
+          }
+        ],
+        "worked": "With $G_x=0.10$ mm/mmHg and travel ±0.5 mm the shift saturates at a 5 mmHg imbalance. There $\\kappa x=0.173\\times0.5=0.087$: right head drops 8.7%, and at 0.8 L/min per mm the right flow shifts by up to ±0.4 L/min. In the observer lab (500 mL bleed, 10% calibration error) the estimate tracks LAP − RAP with 0.15 mmHg RMS error, 0.80 mmHg at worst.",
+        "params": [
+          {
+            "sym": "G_x",
+            "value": "0.10 mm/mmHg",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "x_max",
+            "value": "±0.5 mm",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "κ",
+            "value": "0.173 /mm",
+            "tag": "model"
+          },
+          {
+            "sym": "ΔP_0",
+            "value": "3.0 mmHg",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          75,
+          16,
+          21,
+          57
         ]
       }
     },
@@ -367,6 +723,51 @@
           58,
           59
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\omega_{\\text{cmd}}=\\omega_0+K_p e+K_i\\!\\int e\\,dt-K_g\\max(0,P_g-\\text{LAP}),\\quad e=\\text{LAP}-\\text{LAP}^{*}",
+            "plain": "Speed is corrected in proportion to the LAP error, plus its running total, minus a sharp cut if LAP falls toward suction."
+          },
+          {
+            "tex": "\\tau\\,\\dot{\\omega}=\\omega_{\\text{cmd}}-\\omega,\\qquad \\dot{I}=\\begin{cases}0 & \\text{saturated or LAP}<P_g\\\\ e & \\text{otherwise}\\end{cases}",
+            "plain": "The motor follows commands with a 2 s lag, and the integrator freezes at the speed limits or during suction (anti-windup)."
+          }
+        ],
+        "worked": "A 5 mmHg LAP rise adds $K_p e=200$ rpm at once and $K_i e=20$ rpm every second after; the integral time is $K_p/K_i=10$ s. If LAP falls to 1 mmHg the guard cuts $150\\times(3-1)=300$ rpm. Linearised at the design point, the slowest eigenvalue is -0.089 s⁻¹ (time constant 11.3 s): stable, and the integral removes steady-state LAP error.",
+        "params": [
+          {
+            "sym": "K_p",
+            "value": "40 rpm/mmHg",
+            "tag": "model"
+          },
+          {
+            "sym": "K_i",
+            "value": "4 rpm/(mmHg·s)",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "K_g",
+            "value": "150 rpm/mmHg",
+            "tag": "model"
+          },
+          {
+            "sym": "P_g",
+            "value": "3 mmHg",
+            "tag": "model"
+          },
+          {
+            "sym": "τ",
+            "value": "2 s",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          23,
+          25,
+          22
+        ]
       }
     },
     {
@@ -397,6 +798,45 @@
           5,
           60
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\omega(t)=\\omega_0\\,e^{-t/\\tau},\\qquad \\omega^{*}=\\sqrt{\\frac{\\text{MAP}-\\text{LAP}}{a_L}}",
+            "plain": "Without power the rotor coasts down; below ω* the left impeller can no longer hold the aortic pressure and blood flows backwards."
+          },
+          {
+            "tex": "t^{*}=\\tau\\ln\\frac{\\omega_0}{\\omega^{*}},\\qquad E=P\\,t_{\\text{ride}},\\qquad C=\\frac{2E}{V_1^{2}-V_2^{2}}",
+            "plain": "Time to backflow, the energy needed to ride through an outage, and the capacitor that stores it."
+          }
+        ],
+        "worked": "With MAP − LAP = 87.0 mmHg, $\\omega^*=214.4$ rad/s = 2,048 rpm, only 16% below the operating speed. Coasting with $\\tau=2$ s reaches it in $t^*=0.35$ s, so backflow starts within half a second of an outage. Riding through 30 s at 5.77 W needs $E=173$ J: a 3.2 F supercapacitor discharged from 12 to 6 V, or the implanted battery.",
+        "params": [
+          {
+            "sym": "a_L",
+            "value": "0.00189 mmHg/(rad/s)²",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "τ",
+            "value": "2 s",
+            "tag": "model"
+          },
+          {
+            "sym": "P",
+            "value": "5.77 W",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "V_1→V_2",
+            "value": "12 → 6 V",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          60,
+          5
+        ]
       }
     },
     {
@@ -418,7 +858,9 @@
       "refs": [
         5,
         26,
-        49
+        27,
+        49,
+        73
       ],
       "evidence": {
         "grade": 2,
@@ -427,6 +869,46 @@
         "refs": [
           26,
           49
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\eta_{\\max}=\\frac{\\chi}{\\left(1+\\sqrt{1+\\chi}\\right)^{2}},\\qquad \\chi=k^{2}Q_1Q_2",
+            "plain": "The best a resonant link can do depends only on coil coupling k and the coils' quality factors Q."
+          },
+          {
+            "tex": "P_{\\text{loss}}=P\\Big(\\frac{1}{\\eta}-1\\Big),\\qquad t_{\\text{batt}}=\\frac{E_{\\text{batt}}}{P}",
+            "plain": "Whatever the link wastes becomes heat under the skin; the implanted battery sets the untethered time."
+          }
+        ],
+        "worked": "With $Q_1=Q_2=100$: at $k=0.2$, $\\chi=400$ and $\\eta=90.5\\%$; if the coils drift apart to $k=0.1$, $\\eta=81.9\\%$. At the model's 5.77 W that is 0.61 W versus 1.27 W of coil heat, which is why idea 13 matters. A 20 Wh implanted pack gives 3.5 h untethered.",
+        "params": [
+          {
+            "sym": "k",
+            "value": "0.1–0.2",
+            "tag": "assumed"
+          },
+          {
+            "sym": "Q_1, Q_2",
+            "value": "100",
+            "tag": "assumed"
+          },
+          {
+            "sym": "P",
+            "value": "5.77 W",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "E_batt",
+            "value": "20 Wh",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          73,
+          26,
+          27
         ]
       }
     },
@@ -448,7 +930,8 @@
       "build": "A thermal budget table, finite-element modelling in a perfused tissue phantom, and an agar bench map.",
       "refs": [
         27,
-        28
+        28,
+        71
       ],
       "evidence": {
         "grade": 2,
@@ -456,6 +939,51 @@
         "gap": "In-vivo thermal mapping of the CardiaNova coil and housing at worst-case load.",
         "refs": [
           27
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\rho c\\,\\frac{\\partial T}{\\partial t}=k\\nabla^{2}T+\\omega_b\\rho_b c_b\\,(T_a-T)+q_m",
+            "plain": "Tissue heats by conduction and is cooled by blood perfusion (Pennes bioheat equation)."
+          },
+          {
+            "tex": "\\Delta T\\approx\\frac{q''}{\\sqrt{k\\,\\omega_b\\rho_b c_b}}",
+            "plain": "For a flat heat source on perfused tissue, the steady rise is heat flux over an effective perfusion conductance (1-D, an upper bound)."
+          }
+        ],
+        "worked": "Coil loss from idea 12 (0.61 W) over a 50 cm² coil is $q''=121$ W/m². With $k=0.5$ W/m·K and perfusion $\\omega_b\\rho_b c_b=1900$ W/m³·K, $\\sqrt{k\\,\\omega_b\\rho_b c_b}=30.8$ W/m²·K and $\\Delta T\\approx3.9$ K. That 1-D bound is above the 2 °C limit, the same size as the 3 °C measured in pigs [27]. To stay under the +1.5 °C throttle, coil loss must stay below about 0.23 W, so charging must slow down.",
+        "params": [
+          {
+            "sym": "k",
+            "value": "0.5 W/m·K",
+            "tag": "assumed"
+          },
+          {
+            "sym": "ω_b",
+            "value": "0.0005 s⁻¹",
+            "tag": "assumed"
+          },
+          {
+            "sym": "ρ_b c_b",
+            "value": "3.8 MJ/m³·K",
+            "tag": "assumed"
+          },
+          {
+            "sym": "A_coil",
+            "value": "50 cm²",
+            "tag": "assumed"
+          },
+          {
+            "sym": "P_loss",
+            "value": "0.61 W",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          71,
+          27,
+          28
         ]
       }
     },
@@ -479,7 +1007,8 @@
         17,
         29,
         30,
-        61
+        61,
+        76
       ],
       "evidence": {
         "grade": 4,
@@ -489,6 +1018,46 @@
           17,
           29,
           61
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "z_t=\\lambda x_t+(1-\\lambda)\\,z_{t-1},\\qquad \\sigma_z=\\sigma\\sqrt{\\frac{\\lambda}{2-\\lambda}}",
+            "plain": "An exponentially weighted average smooths daily power readings and shrinks their noise."
+          },
+          {
+            "tex": "\\text{alert if }\\;|z_t-\\hat{\\mu}|>L\\,\\sigma_z",
+            "plain": "Alert when the smoothed signal leaves the band learnt from this patient's own 14-day baseline."
+          }
+        ],
+        "worked": "Baseline motor power is 5.77 W. With day-to-day noise $\\sigma=0.15$ W, $\\lambda=0.1$ and $L=3$: $\\sigma_z=0.034$ W and the alert band is ±0.10 W (1.8% of baseline). A fixed 8% threshold would wait for 0.46 W, about 4× more drift.",
+        "params": [
+          {
+            "sym": "P_0",
+            "value": "5.77 W",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "σ",
+            "value": "0.15 W",
+            "tag": "assumed"
+          },
+          {
+            "sym": "λ",
+            "value": "0.1",
+            "tag": "assumed"
+          },
+          {
+            "sym": "L",
+            "value": "3",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          76,
+          29,
+          17
         ]
       }
     },
@@ -521,6 +1090,46 @@
           31,
           62
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\widehat{\\text{LAP}}=\\overline{\\text{PAP}}-Q_R\\cdot\\text{PVR}",
+            "plain": "With continuous flow, mean PA pressure minus the pressure lost across the lungs gives left atrial pressure."
+          },
+          {
+            "tex": "b_{k+1}=b_k+\\gamma\\,(y_k-\\hat{y}_k),\\qquad \\delta\\text{LAP}=\\delta\\text{PAP}+Q_R\\,\\delta\\text{PVR}",
+            "plain": "Each daily reading nudges the estimator's bias; the error budget shows PVR uncertainty matters most."
+          }
+        ],
+        "worked": "At baseline $\\widehat{\\text{LAP}}=18-5.0\\times2.0=8.0$ mmHg (L/min × Wood units = mmHg), matching the model's LAP. An error of 0.5 WU in PVR shifts the estimate by 2.5 mmHg, so the twin must refit PVR. With $\\gamma=0.2$ the bias settles with a time constant of 4.5 daily readings, slow enough that one bad reading moves it only 20%.",
+        "params": [
+          {
+            "sym": "PAP",
+            "value": "18 mmHg",
+            "tag": "model"
+          },
+          {
+            "sym": "Q_R",
+            "value": "5.0 L/min",
+            "tag": "model"
+          },
+          {
+            "sym": "PVR",
+            "value": "2.0 WU",
+            "tag": "model"
+          },
+          {
+            "sym": "γ",
+            "value": "0.2",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          62,
+          31,
+          32
+        ]
       }
     },
     {
@@ -549,6 +1158,40 @@
         "gap": "Retrospective validation on LVAD/TAH haemodynamic data, then a prospective feasibility study.",
         "refs": [
           63
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\hat{\\boldsymbol\\theta}=\\arg\\min_{\\boldsymbol\\theta}\\sum_{i}\\Big(\\frac{y_i-h_i(\\boldsymbol\\theta)}{\\sigma_i}\\Big)^{2},\\quad \\boldsymbol\\theta=(\\ln\\text{SVR},\\ln\\text{PVR},\\Delta V)",
+            "plain": "The twin picks the patient parameters that best explain what the implant measures, weighting each signal by its noise."
+          },
+          {
+            "tex": "\\big(J^{\\mathsf T}J+\\lambda\\,\\mathrm{diag}\\,J^{\\mathsf T}J\\big)\\,\\Delta\\boldsymbol\\theta=-J^{\\mathsf T}\\mathbf r,\\qquad \\mathrm{Cov}(\\hat{\\boldsymbol\\theta})\\approx\\big(J^{\\mathsf T}J\\big)^{-1}",
+            "plain": "Levenberg–Marquardt steps toward the best fit; the same Jacobian says how certain each parameter is."
+          }
+        ],
+        "worked": "From MAP, both pump flows and the rotor's axial position, the twin lab recovers a hidden patient exactly (SVR ×1.30, PVR ×1.80, ΔV 250 mL). With a +5 mmHg cuff error, SVR and PVR are still right, but ΔV comes out 852 mL (+602 mL): a MAP bias aliases into blood volume. That is the identifiability gap to test first.",
+        "params": [
+          {
+            "sym": "σ_MAP",
+            "value": "2 mmHg",
+            "tag": "model"
+          },
+          {
+            "sym": "σ_Q",
+            "value": "0.05 L/min",
+            "tag": "model"
+          },
+          {
+            "sym": "σ_x",
+            "value": "0.01 mm",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          63,
+          33
         ]
       }
     },
@@ -582,6 +1225,31 @@
           64,
           65
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "P(\\text{no error})=\\prod_{i=1}^{n}(1-p_i)",
+            "plain": "A quantitative model rather than physics: every connection is a chance to make an error, and the chances multiply."
+          }
+        ],
+        "worked": "Four connections at $p=1\\%$ each give a 3.9% chance of at least one error per implant. Colour-and-symbol coding that halves $p$ brings it to 2.0%. The mock-implant study should measure $p$ with and without the kit.",
+        "params": [
+          {
+            "sym": "n",
+            "value": "4 connections",
+            "tag": "model"
+          },
+          {
+            "sym": "p",
+            "value": "1% per connection",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          64,
+          65
+        ]
       }
     },
     {
@@ -609,6 +1277,40 @@
         "grade": 2,
         "summary": "An ILCOR scoping review found only 32 small reports (22 case reports, 8 case series, 2 cohorts) on resuscitating patients on durable MCS [66]; guidance rests on an AHA consensus statement [36].",
         "gap": "No outcome data on EMS cards or kits. A paramedic simulation study would be a first.",
+        "refs": [
+          36,
+          66
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "t_{\\text{swap}}<t_{\\text{ride}}=\\frac{E_{\\text{store}}}{P},\\qquad t^{*}=\\tau\\ln\\frac{\\omega_0}{\\omega^{*}}",
+            "plain": "A controller swap is safe only if it finishes before the stored energy runs out; without ride-through, backflow starts at t*."
+          },
+          {
+            "tex": "t_{\\text{backup}}=\\frac{E_{\\text{batt}}}{P}",
+            "plain": "The grab bag's batteries set how long the patient can wait for help."
+          }
+        ],
+        "worked": "Without ride-through, backflow begins 0.35 s after the cable comes out (idea 11). With 173 J stored, the swap has 30 s. Two 14.4 V, 3.4 Ah backup batteries hold 98 Wh: about 17 h at 5.77 W.",
+        "params": [
+          {
+            "sym": "P",
+            "value": "5.77 W",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "τ",
+            "value": "2 s",
+            "tag": "model"
+          },
+          {
+            "sym": "E_batt",
+            "value": "98 Wh",
+            "tag": "assumed"
+          }
+        ],
         "refs": [
           36,
           66
@@ -648,6 +1350,35 @@
           67,
           68
         ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "\\Delta P=a\\,\\omega^{2}-b\\,\\omega Q-k\\,Q|Q|",
+            "plain": "The pump curve (report Eqs. 57–59): head falls as flow rises, and a slower rotor makes less head."
+          },
+          {
+            "tex": "Q(\\omega)=0\\;\\text{ at }\\;\\omega^{*}=\\sqrt{\\frac{\\text{MAP}-\\text{LAP}}{a}}",
+            "plain": "Below ω* the left pump stops holding pressure, so a step-down past it is a step into regurgitation, not just less flow."
+          }
+        ],
+        "worked": "Holding today's pressures, left flow falls from 5.1 L/min at 2,435 rpm to 2.6 at 2,200 and 1.1 at 2,100, and reaches zero at 2,048 rpm. A comfort-mode ramp therefore covers a narrow speed band; the protocol should state that the final step causes backflow, so the clinicians and family know what to expect.",
+        "params": [
+          {
+            "sym": "a, b, k",
+            "value": "left impeller map",
+            "tag": "placeholder"
+          },
+          {
+            "sym": "MAP − LAP",
+            "value": "87 mmHg",
+            "tag": "model"
+          }
+        ],
+        "refs": [
+          37,
+          38
+        ]
       }
     },
     {
@@ -668,7 +1399,8 @@
       "build": "Licensed digital instruments, a shared data dictionary with telemetry, and a usability pilot.",
       "refs": [
         39,
-        69
+        69,
+        74
       ],
       "evidence": {
         "grade": 4,
@@ -677,6 +1409,38 @@
         "refs": [
           39,
           69
+        ]
+      },
+      "physics": {
+        "equations": [
+          {
+            "tex": "n=\\frac{2\\,(z_{1-\\alpha/2}+z_{1-\\beta})^{2}\\,\\sigma^{2}}{\\delta^{2}}",
+            "plain": "A statistical model rather than physics: patients needed per group to detect a change δ in KCCQ against its spread σ."
+          }
+        ],
+        "worked": "The smallest important KCCQ change is about 5 points, with a spread near 16 points [74]. With α = 0.05 and 80% power, $n=2\\times2.80^2\\times16^2/5^2\\approx161$ patients per group, so a single-centre TAH study needs within-patient trends, not group comparisons.",
+        "params": [
+          {
+            "sym": "δ",
+            "value": "5 points",
+            "tag": "literature",
+            "ref": 74
+          },
+          {
+            "sym": "σ",
+            "value": "16 points",
+            "tag": "literature",
+            "ref": 74
+          },
+          {
+            "sym": "α, power",
+            "value": "0.05, 80%",
+            "tag": "assumed"
+          }
+        ],
+        "refs": [
+          74,
+          39
         ]
       }
     }
@@ -750,7 +1514,15 @@
     "Moskowitz A, Pocock H, Lagina A, Ng KC, Scholefield BR, Zelop CM, et al. Resuscitation of patients with durable mechanical circulatory support with acutely altered perfusion or cardiac arrest: a scoping review. Resuscitation. 2024;203:110389. doi:10.1016/j.resuscitation.2024.110389",
     "Allen LA, McIlvennan CK, Thompson JS, Dunlay SM, LaRue SJ, et al. Effectiveness of an intervention supporting shared decision making for destination therapy left ventricular assist device: the DECIDE-LVAD randomized clinical trial. JAMA Intern Med. 2018;178(4):520–9. doi:10.1001/jamainternmed.2017.8713",
     "Hicks S, Davidson M, Efstathiou N, Guo P. Effectiveness and cost effectiveness of palliative care interventions in people with chronic heart failure and their caregivers: a systematic review. BMC Palliat Care. 2022;21:205. doi:10.1186/s12904-022-01092-2",
-    "Basch E, Deal AM, Dueck AC, Scher HI, Kris MG, Hudis C, et al. Overall survival results of a trial assessing patient-reported outcomes for symptom monitoring during routine cancer treatment. JAMA. 2017;318(2):197–8. doi:10.1001/jama.2017.7156"
+    "Basch E, Deal AM, Dueck AC, Scher HI, Kris MG, Hudis C, et al. Overall survival results of a trial assessing patient-reported outcomes for symptom monitoring during routine cancer treatment. JAMA. 2017;318(2):197–8. doi:10.1001/jama.2017.7156",
+    "Giersiepen M, Wurzinger LJ, Opitz R, Reul H. Estimation of shear stress-related blood damage in heart valve prostheses: in vitro comparison of 25 aortic valves. Int J Artif Organs. 1990;13(5):300–6. doi:10.1177/039139889001300507",
+    "Pennes HH. Analysis of tissue and arterial blood temperatures in the resting human forearm. J Appl Physiol. 1948;1(2):93–122. doi:10.1152/jappl.1948.1.2.93",
+    "Kendall K. Thin-film peeling: the elastic term. J Phys D Appl Phys. 1975;8(13):1449–52. doi:10.1088/0022-3727/8/13/005",
+    "Zargham M, Gulak PG. Maximum achievable efficiency in near-field coupled power-transfer systems. IEEE Trans Biomed Circuits Syst. 2012;6(3):228–45.",
+    "Spertus J, Peterson E, Conard MW, Heidenreich PA, Krumholz HM, Jones P, et al. Monitoring clinical changes in patients with heart failure: a comparison of methods. Am Heart J. 2005;150(4):707–15. doi:10.1016/j.ahj.2004.12.010",
+    "Schweitzer G, Maslen EH, editors. Magnetic bearings: theory, design, and application to rotating machinery. Berlin: Springer; 2009.",
+    "Roberts SW. Control chart tests based on geometric moving averages. Technometrics. 1959;1(3):239–50.",
+    "Steketee J. Spectral emissivity of skin and pericardium. Phys Med Biol. 1973;18(5):686–94."
   ],
   "evidenceGrades": {
     "5": "Direct RCT or SRMA",
@@ -758,5 +1530,11 @@
     "3": "Cohort or pilot data",
     "2": "Bench, animal or case series",
     "1": "Expert opinion"
+  },
+  "physicsTags": {
+    "model": "From the CardiaNova 0D model",
+    "placeholder": "Placeholder in the 0D model, to be replaced with bench or CFD data",
+    "assumed": "Assumed for this worked example (placeholder)",
+    "literature": "Published value"
   }
 }

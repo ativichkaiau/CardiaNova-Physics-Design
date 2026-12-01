@@ -6,10 +6,13 @@
   "scripts": {
     "build:3d": "esbuild site-src/lab3d/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=docs/assets/lab3d.bundle.js",
     "build:anatomy": "python3 tools/build_anatomy.py",
-    "check:model": "node tools/check_js_model.mjs"
+    "check:model": "node tools/check_js_model.mjs",
+    "build:physics": "python3 tools/physics.py",
+    "vendor:katex": "mkdir -p docs/assets/katex/fonts && cp node_modules/katex/dist/katex.min.js node_modules/katex/dist/katex.min.css docs/assets/katex/ && cp node_modules/katex/dist/fonts/*.woff2 docs/assets/katex/fonts/"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
+    "katex": "^0.16.47",
     "three": "^0.187.0"
   }
 }

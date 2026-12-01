@@ -1,6 +1,7 @@
 // Simulator tabs and the three lab experiments (observer, digital twin, clot alert).
 import { Balance, SCENARIOS, T0, build, simulate } from './model.js';
-import { clotRun, fitTwin, observer } from './lab.js';
+import { SIGMA, clotRun, fitTwin, observer } from './lab.js';
+import { clotEquations, observerEquations, twinEquations } from './sim-equations.js';
 import { lineChart as drawChart } from './chart.js';
 
 const $ = (id) => document.getElementById(id);
@@ -74,6 +75,7 @@ function initObserver() {
       <tr><td>Largest error</td><td class="${ob.max_abs < 2 ? 'good' : 'warn'}">${fmt(ob.max_abs, 2)} mmHg</td><td>–</td></tr>
       <tr><td>Time within ±2 mmHg</td><td class="${ob.within2 > 0.95 ? 'good' : 'warn'}">${Math.round(100 * ob.within2)}%</td><td>–</td></tr>`;
     const g = +$('ob-gain').value;
+    $('eq-observer').innerHTML = observerEquations({ ob, dP0: model.dev.dP_atrial0, gainErr: (recal ? 0 : g / 100), noise: +$('ob-noise').value });
     $('ob-summary').textContent = ob.rms < 2
       ? `The bearing estimate tracks the true pressure difference with an RMS error of ${fmt(ob.rms, 2)} mmHg, inside the Gate A target.`
       : `With a ${g}% calibration error the estimate drifts to ${fmt(ob.rms, 2)} mmHg RMS, outside the target. Turn on the twin recalibration to see it recover.`;
@@ -126,6 +128,7 @@ function initTwin() {
     if (res.clipped) notes.push('The rotor is at its travel limit, so its position no longer reports the pressure difference and the fit cannot be trusted. A pressure sensor anchor (idea 15) would fill the gap.');
     else if (+$('tw-bias').value !== 0) notes.push('A cuff error leaks into every parameter: the twin is only as good as its inputs.');
     $('tw-summary').textContent = notes.join(' ');
+    $('eq-twin').innerHTML = twinEquations({ res, sigma: SIGMA });
     if (reduced) { draw(res, res.history.length - 1); return; }
     let k = 0, last = 0;
     const step = (now) => {
@@ -179,6 +182,7 @@ function initClot() {
     else parts.push('Neither alert fires at these thresholds. Lower them, and watch for false alarms before the deposit starts.');
     if (c.t_low == null) parts.push(`Flow never drops below 4 L/min here${$('cl-balance').value === 'speed' || $('cl-balance').value === 'pi' ? ': the controller speeds up to hide the deposit, so without monitoring nobody would notice until the pump fails' : ''}.`);
     $('cl-summary').textContent = parts.join(' ');
+    $('eq-clot').innerHTML = clotEquations({ c, dev: build($('cl-balance').value).dev, growthS, thrPower: +$('cl-power').value / 100, thrVib: +$('cl-vib').value / 100 });
   };
   const go = debounce(render);
   bindSliders(Object.keys(f), f, go);

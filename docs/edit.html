@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
@@ -85,6 +86,12 @@
             <label class="field">Key studies (write [n] to cite a reference)<textarea rows="4" data-ipath="evidence.summary"></textarea></label>
             <label class="field">Still missing<textarea rows="2" data-ipath="evidence.gap"></textarea></label>
           </fieldset>
+          <fieldset class="scores">
+            <legend>Physics</legend>
+            <label class="field">Equations: LaTeX on one line, its plain-English reading on the next, a blank line between equations<textarea rows="8" id="ph-eqs" spellcheck="false" style="font-family:ui-monospace,monospace;font-size:0.85rem"></textarea></label>
+            <label class="field">Worked example (write $...$ for inline maths and [n] to cite)<textarea rows="4" id="ph-worked"></textarea></label>
+            <label class="field">Parameters, one per line: symbol = value [model | placeholder | assumed | literature n]<textarea rows="4" id="ph-params" spellcheck="false"></textarea></label>
+          </fieldset>
           <h3 class="preview-label">Preview</h3>
           <div class="idea-list" id="idea-preview"></div>
         </section>
@@ -137,6 +144,7 @@
     </div>
   </footer>
 
+  <script defer src="assets/katex/katex.min.js"></script>
   <script type="module" src="assets/editor.js"></script>
 </body>
 </html>
