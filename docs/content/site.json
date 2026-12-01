@@ -50,7 +50,7 @@
         "impact": 4,
         "feasibility": 5,
         "novelty": 2,
-        "evidence": 4,
+        "evidence": 3,
         "business": 3
       },
       "problem": "Body-size rules exclude smaller adults, and when the BiVACOR model was test-fitted in 10 transplant recipients the pulmonary artery sat a mean 4.2 cm from its port.",
@@ -59,8 +59,18 @@
       "refs": [
         2,
         3,
-        4
-      ]
+        4,
+        47
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "Virtual fitting of the BiVACOR model in 10 transplant recipients predicted real anatomy and flagged a mean 4.2 cm pulmonary-artery offset [2]. An SRMA of 24 studies found models built from patient imaging dimensionally accurate, but only 7 could be pooled and none measured outcomes [47].",
+        "gap": "No study shows that virtual fitting changes implant outcomes. Needed: a prospective fit-versus-outcome cohort.",
+        "refs": [
+          2,
+          47
+        ]
+      }
     },
     {
       "n": 2,
@@ -72,7 +82,7 @@
         "impact": 4,
         "feasibility": 4,
         "novelty": 3,
-        "evidence": 3,
+        "evidence": 2,
         "business": 4
       },
       "problem": "Bleeding needing reoperation ran at 3.45 events per 100 patient-months in 100 SynCardia bridge patients, and a half-seated connector cannot be inspected once the chest is closed.",
@@ -80,8 +90,18 @@
       "build": "Resin prototypes tested for pull-out force, leak at 1.5× MAP, the off-axis angle at which the lock refuses, and left-right misconnection keys.",
       "refs": [
         5,
-        6
-      ]
+        6,
+        46
+      ],
+      "evidence": {
+        "grade": 2,
+        "summary": "The problem is well documented: reoperation for bleeding ran at 3.45 events per 100 patient-months in 100 SynCardia bridge patients [6], and an SRMA of 12 studies (512 TAH patients) found 68% reached transplant [46]. No clinical study has tested quick-connect cuffs.",
+        "gap": "Bench leak and pull-off tests, then a seating-failure study in animals.",
+        "refs": [
+          6,
+          46
+        ]
+      }
     },
     {
       "n": 3,
@@ -93,7 +113,7 @@
         "impact": 3,
         "feasibility": 5,
         "novelty": 2,
-        "evidence": 4,
+        "evidence": 3,
         "business": 3
       },
       "problem": "Redo sternotomy after months of support risks injuring the outflow grafts and lengthens donor-heart ischaemic time.",
@@ -101,8 +121,18 @@
       "build": "A smooth anterior housing face, a minimum 1 cm gap between grafts and the sternal edge checked in the virtual fit, and a timed explant on a model.",
       "refs": [
         7,
-        8
-      ]
+        8,
+        48
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "A systematic review of 25 studies (2,928 patients) found PTFE the most studied pericardial barrier, yet adhesions still formed in 37%, and the authors call the data non-confirmatory [48]. ePTFE wraps have been used around assist devices before transplant [7].",
+        "gap": "No trial in MCS patients. Needed: re-entry time and graft injury in a matched cohort.",
+        "refs": [
+          7,
+          48
+        ]
+      }
     },
     {
       "n": 4,
@@ -123,8 +153,20 @@
       "refs": [
         9,
         10,
-        11
-      ]
+        11,
+        49,
+        50
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "A meta-analysis of 21 studies (5,393 patients) found 6-month driveline infection of 7.2–11.9%, tracking driveline stiffness [49]. A review of 11 exit-site protocols (1,602 patients, median infection 13.8%) favoured chlorhexidine, silver dressings and an anchor [50]. Keeping velour under the skin cut infection from 23% to 9% in a registry [11].",
+        "gap": "All observational; no randomized trial of exit-site design.",
+        "refs": [
+          11,
+          49,
+          50
+        ]
+      }
     },
     {
       "n": 5,
@@ -136,7 +178,7 @@
         "impact": 3,
         "feasibility": 3,
         "novelty": 4,
-        "evidence": 2,
+        "evidence": 3,
         "business": 4
       },
       "problem": "Infection is caught late, and bridge patients sent home lose the daily nurse check they had in hospital.",
@@ -144,8 +186,21 @@
       "build": "A capture app and colour correction first; model training as a research partnership; linked to pump telemetry.",
       "refs": [
         12,
-        13
-      ]
+        13,
+        51,
+        52,
+        53
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "The TIM-HF2 RCT (1,538 patients) cut mortality with structured remote care (HR 0.70, 95% CI 0.50–0.96) [51], and a telemonitoring meta-analysis found 16% lower mortality (OR 0.84) [52]. But the TWIST RCT of smartphone wound photos (492 patients) did not shorten time to infection diagnosis, though it cut community visits [53].",
+        "gap": "No AI exit-site study in MCS. First validate the model against clinician grading.",
+        "refs": [
+          51,
+          52,
+          53
+        ]
+      }
     },
     {
       "n": 6,
@@ -164,8 +219,17 @@
       "how": "Five go/no-go gates: an Eulerian CFD ranking, a Lagrangian worst-path check, a washout check (gap ≥ 1.0 mm, residence < 600 ms), an ASTM F1841 blood loop (NIH < 0.01 g/100 L), then a 30-day calf study.",
       "build": "A one-page checklist with owners, CFD calibrated on the FDA benchmark pump, and the right impeller tested as hard as the left.",
       "refs": [
-        14
-      ]
+        14,
+        54
+      ],
+      "evidence": {
+        "grade": 5,
+        "summary": "MOMENTUM 3 (RCT, 1,028 patients): a maglev pump with wide blood gaps beat an axial pump on 2-year survival free of disabling stroke or reoperation (76.9% vs 64.8%; RR 0.84, 95% CI 0.78–0.91), with pump replacement 2.3% vs 11.3% and any stroke 9.9% vs 19.4% [54].",
+        "gap": "The gate thresholds (gap ≥ 1.0 mm, residence < 600 ms) still need checking against in-vivo results.",
+        "refs": [
+          54
+        ]
+      }
     },
     {
       "n": 7,
@@ -184,9 +248,21 @@
       "how": "A small axial oscillation (about ±0.2 mm) alternately widens the left and right gaps, and a 10–20% speed pulse clears near-wall regions. HeartMate 3’s artificial pulse cut 99% washout from 2.5 to 2.1–2.2 pump volumes.",
       "build": "Transient CFD with a washout scalar, dye washout in an acrylic model, and a check that the pulse’s extra shear passes gate 2.",
       "refs": [
+        14,
         15,
-        14
-      ]
+        54,
+        55
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "In HeartMate II patients, a lower pulsatility index was linked to more nonsurgical bleeding [55]. MOMENTUM 3 showed less bleeding with a pump that has an artificial pulse, but the pulse was one of several design changes [54]; CFD suggests it improves washout [15].",
+        "gap": "No study isolates the pulse. Needed: washout and bleeding markers with the pulse on vs off in animals.",
+        "refs": [
+          15,
+          54,
+          55
+        ]
+      }
     },
     {
       "n": 8,
@@ -198,7 +274,7 @@
         "impact": 4,
         "feasibility": 3,
         "novelty": 5,
-        "evidence": 2,
+        "evidence": 3,
         "business": 4
       },
       "problem": "Pump thrombosis is detected late. Power tracking on LVADs gave a median 3.6 days’ warning, and a maglev rotor carries richer signals than power alone.",
@@ -207,8 +283,21 @@
       "refs": [
         16,
         17,
-        18
-      ]
+        18,
+        29,
+        56
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "LDH above 1,155 IU/L had 78% sensitivity and 90% specificity for thrombus found at pump analysis (502 patients) [56]. Power tracking gave 83.3% sensitivity and 98.9% specificity [29], with external validation [17]. Bearing-signal detection itself has no clinical data [16].",
+        "gap": "Bench deposit tests showing bearing current and vibration change before power does.",
+        "refs": [
+          16,
+          17,
+          29,
+          56
+        ]
+      }
     },
     {
       "n": 9,
@@ -229,8 +318,21 @@
       "refs": [
         19,
         20,
-        21
-      ]
+        21,
+        44,
+        57,
+        58
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "A single-rotor continuous-flow TAH held right–left atrial pressure difference at 1 ± 2 mmHg with passive self-balancing over 90 days in calves [57]. A sensorless controller ran safely in a randomized crossover pilot in 6 LVAD patients [58], and BiVACOR's single-rotor TAH bridged all 5 early-feasibility patients [44].",
+        "gap": "No human data on an axial-position pressure estimator. Validate against catheter pressures in the next animal study.",
+        "refs": [
+          44,
+          57,
+          58
+        ]
+      }
     },
     {
       "n": 10,
@@ -242,7 +344,7 @@
         "impact": 5,
         "feasibility": 5,
         "novelty": 3,
-        "evidence": 4,
+        "evidence": 3,
         "business": 3
       },
       "problem": "Eq. 71 as printed feeds back on RAP and goes unstable above 163 rpm/mmHg. The corrected proportional law still leaves LAP at 13.4 mmHg when SVR rises 60%.",
@@ -252,8 +354,20 @@
         22,
         23,
         24,
-        25
-      ]
+        25,
+        58,
+        59
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "In 88 LVAD patients, reaching target pressures by speed adjustment was linked to fewer readmissions (1.15 vs 2.86 per year) [59]. A sensorless physiological controller reduced suction in a randomized crossover pilot (6 patients, 13 tests) [58]; Starling-like control works in vitro [23].",
+        "gap": "No outcome trial of automatic speed control in any rotary pump.",
+        "refs": [
+          23,
+          58,
+          59
+        ]
+      }
     },
     {
       "n": 11,
@@ -272,8 +386,18 @@
       "how": "Redundant windings and drivers, at least 30 s of ride-through energy, a minimum anti-backflow speed hold, wear-resistant touchdown pads, and a distinct alarm for each fault class.",
       "build": "A fault tree and FMEA under ISO 14971, the minimum anti-backflow speed computed from the model, and a cut-one-winding bench test.",
       "refs": [
-        5
-      ]
+        5,
+        60
+      ],
+      "evidence": {
+        "grade": 3,
+        "summary": "Post-market data show what failed restart costs: over 100 complaints of delayed or failed HVAD restart, with 14 deaths and 13 pump removals, before sales stopped in 2021 [60]. ISO 14708-5 sets the safety requirements [5].",
+        "gap": "Bench fault-injection tests of ride-through and restart logic.",
+        "refs": [
+          5,
+          60
+        ]
+      }
     },
     {
       "n": 12,
@@ -285,16 +409,26 @@
         "impact": 5,
         "feasibility": 1,
         "novelty": 3,
-        "evidence": 3,
+        "evidence": 2,
         "business": 5
       },
       "problem": "The driveline is the root cause of driveline infection. First human coplanar TET with a rotary pump gave over 6 hours untethered.",
       "how": "A resonant inductive link charges an implanted Li-ion pack, a low-power radio carries telemetry, and the external unit shows the remaining untethered time.",
       "build": "Power budget first, a benchtop coil pair across 0–20 mm misalignment and 10–30 mm gap, and a battery sized for 4 h with a 20% margin.",
       "refs": [
+        5,
         26,
-        5
-      ]
+        49
+      ],
+      "evidence": {
+        "grade": 2,
+        "summary": "The first human coplanar wireless system (2 patients) ran over 6 hours untethered [26]. A meta-analysis ties infection to the cable itself, 7–12% at 6 months [49].",
+        "gap": "No long-term human safety data. Next: chronic animal implant of the coil.",
+        "refs": [
+          26,
+          49
+        ]
+      }
     },
     {
       "n": 13,
@@ -306,7 +440,7 @@
         "impact": 3,
         "feasibility": 3,
         "novelty": 2,
-        "evidence": 3,
+        "evidence": 2,
         "business": 2
       },
       "problem": "All wasted power becomes heat in the patient, and the accepted limit for implant temperature rise is 2 °C.",
@@ -315,7 +449,15 @@
       "refs": [
         27,
         28
-      ]
+      ],
+      "evidence": {
+        "grade": 2,
+        "summary": "Porcine studies of LVAD-scale wireless charging measured an average 3 °C tissue rise, above the 2 °C limit, though histology showed no damage [27].",
+        "gap": "In-vivo thermal mapping of the CardiaNova coil and housing at worst-case load.",
+        "refs": [
+          27
+        ]
+      }
     },
     {
       "n": 14,
@@ -327,17 +469,28 @@
         "impact": 4,
         "feasibility": 4,
         "novelty": 3,
-        "evidence": 5,
+        "evidence": 4,
         "business": 5
       },
       "problem": "Thrombosis, suction, hypovolaemia and infection change the pump signature days before symptoms. An LVAD power-tracking algorithm had 83.3% sensitivity and 98.9% specificity.",
       "how": "Minute-level trends plus 1 kHz event buffers, 14 days of per-patient baseline learning, four detectors, and tiered alerts.",
       "build": "A data dictionary now, detectors tested on synthetic events from the model, and encrypted links with signed firmware.",
       "refs": [
-        29,
         17,
-        30
-      ]
+        29,
+        30,
+        61
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "Pump power tracking detected thrombosis with 83.3% sensitivity and 98.9% specificity [29], validated externally [17]. In ICD patients, a meta-analysis of 9 RCTs (6,469 patients) found remote monitoring lowered mortality only with daily verified transmission (OR 0.65) [61].",
+        "gap": "No RCT of adaptive pump alerts. Start with retrospective validation on LVAD log files.",
+        "refs": [
+          17,
+          29,
+          61
+        ]
+      }
     },
     {
       "n": 15,
@@ -357,8 +510,18 @@
       "build": "A PA node in the model, and the reduction in estimator drift over 90 simulated days with weekly calibration.",
       "refs": [
         31,
-        32
-      ]
+        32,
+        62
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "A meta-analysis of 3 RCTs (CHAMPION, GUIDE-HF, MONITOR-HF; 1,898 patients) found PA-pressure-guided care cut HF hospitalisations (HR 0.70, 95% CI 0.58–0.86) [62]. In 101 LVAD patients the sensor was feasible, and PA diastolic pressure under 20 mmHg was linked to fewer HF admissions [31].",
+        "gap": "Never tested as a calibration source for a sensorless estimator.",
+        "refs": [
+          31,
+          62
+        ]
+      }
     },
     {
       "n": 16,
@@ -370,15 +533,24 @@
         "impact": 4,
         "feasibility": 5,
         "novelty": 5,
-        "evidence": 3,
+        "evidence": 2,
         "business": 4
       },
       "problem": "Resistances, compliances and blood volume differ between patients and change with surgery, diuretics and infection, so settings are tuned by trial and error.",
       "how": "cardianova_0d.py initialised from CT and catheter data, re-fitted daily to telemetry, and used for what-if questions and for re-tuning the balance gains.",
       "build": "An unscented Kalman filter or moving-horizon fit, recovering hidden parameters within 10% on synthetic patients.",
       "refs": [
-        33
-      ]
+        33,
+        63
+      ],
+      "evidence": {
+        "grade": 2,
+        "summary": "A 2026 systematic review of 42 cardiac digital-twin studies found promising therapy-planning uses but no standard validation protocols or clinical benchmarks [63].",
+        "gap": "Retrospective validation on LVAD/TAH haemodynamic data, then a prospective feasibility study.",
+        "refs": [
+          63
+        ]
+      }
     },
     {
       "n": 17,
@@ -390,7 +562,7 @@
         "impact": 3,
         "feasibility": 5,
         "novelty": 2,
-        "evidence": 2,
+        "evidence": 4,
         "business": 3
       },
       "problem": "TAH implants are rare, the four connections look alike, and swapping left and right is catastrophic.",
@@ -398,8 +570,19 @@
       "build": "Map the procedure with a surgeon and scrub nurse, then usability-test picking errors and time-to-hand.",
       "refs": [
         34,
-        35
-      ]
+        35,
+        64,
+        65
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "A meta-analysis of 3 RCTs (6,060 patients) found surgical safety checklists cut mortality (RR 0.59, 95% CI 0.42–0.85) and complications (RR 0.64) [64]. Across 609 studies, simulation training gave large gains in knowledge and skills [65].",
+        "gap": "No TAH-specific data. Run a timed mock implant with and without the kit.",
+        "refs": [
+          64,
+          65
+        ]
+      }
     },
     {
       "n": 18,
@@ -411,16 +594,26 @@
         "impact": 4,
         "feasibility": 5,
         "novelty": 2,
-        "evidence": 4,
+        "evidence": 2,
         "business": 3
       },
       "problem": "A continuous-flow TAH patient has no palpable pulse, and first responders may have never seen the device.",
       "how": "A wearable QR ID linking to a one-page EMS card, a grab bag with a backup controller and batteries, and a controller swap designed around 30 s of ride-through power.",
       "build": "Time swaps with untrained volunteers (target under 30 s), test whether paramedic students understand the card, and certify the lithium cells for transport.",
       "refs": [
+        1,
         36,
-        1
-      ]
+        66
+      ],
+      "evidence": {
+        "grade": 2,
+        "summary": "An ILCOR scoping review found only 32 small reports (22 case reports, 8 case series, 2 cohorts) on resuscitating patients on durable MCS [66]; guidance rests on an AHA consensus statement [36].",
+        "gap": "No outcome data on EMS cards or kits. A paramedic simulation study would be a first.",
+        "refs": [
+          36,
+          66
+        ]
+      }
     },
     {
       "n": 19,
@@ -432,17 +625,30 @@
         "impact": 3,
         "feasibility": 4,
         "novelty": 4,
-        "evidence": 3,
+        "evidence": 4,
         "business": 2
       },
       "problem": "Switching off a TAH means immediate death, with no native heart to fall back on. Families and staff face alarms and uncertainty.",
       "how": "A pre-implant plan covering stroke, multi-organ failure and untreatable infection, plus a two-person, clinician-only comfort mode that silences alarms and steps speed down over a set time.",
       "build": "An authenticated state in the controller state machine, and the haemodynamic course of the step-down simulated in the model.",
       "refs": [
+        8,
         37,
         38,
-        8
-      ]
+        39,
+        67,
+        68
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "DECIDE-LVAD, a stepped-wedge RCT in 248 patients, showed a decision aid improved knowledge and matched choices to stated values [67]. In PAL-HF palliative care improved KCCQ by 9.49 points [39], and a systematic review supports it for quality of life and caregiver burden [68].",
+        "gap": "The comfort-mode protocol itself is untested. Pilot it with ethics review.",
+        "refs": [
+          39,
+          67,
+          68
+        ]
+      }
     },
     {
       "n": 20,
@@ -461,8 +667,18 @@
       "how": "KCCQ-12 every 2 weeks, EQ-5D-5L monthly and a caregiver burden scale, plotted on the same timeline as flow and alarms, with referral triggers.",
       "build": "Licensed digital instruments, a shared data dictionary with telemetry, and a usability pilot.",
       "refs": [
-        39
-      ]
+        39,
+        69
+      ],
+      "evidence": {
+        "grade": 4,
+        "summary": "In an RCT of 766 patients, symptom self-reporting with nurse alerts raised median survival from 26.0 to 31.2 months [69]. PAL-HF used KCCQ as its primary outcome and showed a 9.49-point gain [39].",
+        "gap": "No MCS trial yet. First test completion rates and alert yield in an LVAD clinic.",
+        "refs": [
+          39,
+          69
+        ]
+      }
     }
   ],
   "references": [
@@ -510,6 +726,37 @@
     "An ISHLT consensus statement on strategies to prevent and manage hemocompatibility related adverse events in patients with a durable, continuous-flow VAD. J Heart Lung Transplant. 2024;43(8):1199–234.",
     "US FDA. Investigational Device Exemptions for early feasibility medical device clinical studies, including certain first in human studies. Guidance. 2013.",
     "BiVACOR. Total artificial heart implanted in five patients as part of FDA early feasibility study. Business Wire. 2024 Dec 18.",
-    "BiVACOR. Total artificial heart receives FDA Breakthrough Device Designation. Business Wire. 2025 May 29."
-  ]
+    "BiVACOR. Total artificial heart receives FDA Breakthrough Device Designation. Business Wire. 2025 May 29.",
+    "Maynes EJ, O'Malley TJ, Luc JGY, Weber MP, Horan DP, et al. Comparison of SynCardia total artificial heart and HeartWare HVAD biventricular support for management of biventricular heart failure: a systematic review and meta-analysis. Ann Cardiothorac Surg. 2020;9(2):69–80. doi:10.21037/acs.2020.03.07",
+    "Lau I, Sun Z. Dimensional accuracy and clinical value of 3D printed models in congenital heart disease: a systematic review and meta-analysis. J Clin Med. 2019;8(9):1483. doi:10.3390/jcm8091483",
+    "Head WT, Paladugu N, Kwon JH, Gerry B, Hill MA, Brennan EA, et al. Adhesion barriers in cardiac surgery: a systematic review of efficacy. J Card Surg. 2022;37(1):176–85.",
+    "Kranzl M, Stoiber M, Schaefer AK, Riebandt J, Wiedemann D, Marko C, et al. Driveline features as risk factor for infection in left ventricular assist devices: meta-analysis and experimental tests. Front Cardiovasc Med. 2021;8:784208. doi:10.3389/fcvm.2021.784208",
+    "Özdemir Z, Yalçin YC, van Netten D, den Bakker CM, de Graaf M, Kervan U, et al. Driveline exit-site care protocols in patients with left ventricular assist devices: a systematic review. Eur J Cardiothorac Surg. 2021;60(3):506–15.",
+    "Koehler F, Koehler K, Deckwart O, Prescher S, Wegscheider K, Kirwan BA, et al. Efficacy of telemedical interventional management in patients with heart failure (TIM-HF2): a randomised, controlled, parallel-group, unmasked trial. Lancet. 2018;392(10152):1047–57. doi:10.1016/S0140-6736(18)31880-4",
+    "Scholte NTB, Gürgöze MT, Aydin D, et al. Telemonitoring for heart failure: a meta-analysis. Eur Heart J. 2023;44(31):2911–26. doi:10.1093/eurheartj/ehad280",
+    "McLean KA, Mountain KE, Shaw CA, Drake TM, Pius R, Knight SR, et al. Remote diagnosis of surgical-site infection using a mobile digital intervention: a randomised controlled trial in emergency surgery patients. NPJ Digit Med. 2021;4:160. doi:10.1038/s41746-021-00526-0",
+    "Mehra MR, Uriel N, Naka Y, Cleveland JC Jr, Yuzefpolskaya M, Salerno CT, et al. A fully magnetically levitated left ventricular assist device — final report. N Engl J Med. 2019;380(17):1618–27. doi:10.1056/NEJMoa1900486",
+    "Wever-Pinzon O, Selzman CH, Drakos SG, Saidi A, Stoddard GJ, Gilbert EM, et al. Pulsatility and the risk of nonsurgical bleeding in patients supported with the continuous-flow left ventricular assist device HeartMate II. Circ Heart Fail. 2013;6(3):517–26.",
+    "Sood V, Alam O, Tchantchaleishvili V, Pagani FD, Aaronson KD, Haft J, et al. Correlation of pre-explant lactate dehydrogenase concentrations and findings during post-explant pump analysis of the HeartMate II left ventricular assist device. Ann Thorac Surg. 2017;103(4):1207–13.",
+    "Karimov JH, Moazami N, Kobayashi M, Sale S, Such K, Byram N, et al. First report of 90-day support of 2 calves with a continuous-flow total artificial heart. J Thorac Cardiovasc Surg. 2015;150(3):687–93.e1. doi:10.1016/j.jtcvs.2015.06.023",
+    "Maw M, Schlöglhofer T, et al. A sensorless modular multiobjective control algorithm for left ventricular assist devices: a clinical pilot study. Front Cardiovasc Med. 2022;9:888269. doi:10.3389/fcvm.2022.888269",
+    "Imamura T, et al. Optimal hemodynamics during left ventricular assist device support are associated with reduced readmission rates. Circ Heart Fail. 2019;12(2):e005094. doi:10.1161/CIRCHEARTFAILURE.118.005094",
+    "US Food and Drug Administration. Recalls related to the HVAD System [Internet]. Silver Spring (MD): FDA; 2021 [updated 2023; cited 2026 Dec 1]. Available from: https://www.fda.gov/medical-devices/cardiovascular-devices/recalls-related-hvad-system",
+    "Parthiban N, Esterman A, Mahajan R, Twomey DJ, Pathak RK, Lau DH, et al. Remote monitoring of implantable cardioverter-defibrillators: a systematic review and meta-analysis of clinical outcomes. J Am Coll Cardiol. 2015;65(24):2591–600.",
+    "Clephas PRD, Radhoe SP, Boersma E, Gregson J, Jhund PS, Abraham WT, et al. Efficacy of pulmonary artery pressure monitoring in patients with chronic heart failure: a meta-analysis of three randomized controlled trials. Eur Heart J. 2023;44(37):3658–68.",
+    "Sarani Rad F, Bitaraf E, Jafarpour M, Li J. Technologies, clinical applications, and implementation barriers of digital twins in precision cardiology: systematic review. JMIR Cardio. 2026;10:e78499. doi:10.2196/78499",
+    "Biccard BM, Rodseth RN, Cronje L, Agaba P, Chikumba E, et al. A meta-analysis of the efficacy of preoperative surgical safety checklists to improve perioperative outcomes. S Afr Med J. 2016;106(6):592–7. doi:10.7196/SAMJ.2016.v106i6.9863",
+    "Cook DA, Hatala R, Brydges R, Zendejas B, Szostek JH, Wang AT, et al. Technology-enhanced simulation for health professions education: a systematic review and meta-analysis. JAMA. 2011;306(9):978–88. doi:10.1001/jama.2011.1234",
+    "Moskowitz A, Pocock H, Lagina A, Ng KC, Scholefield BR, Zelop CM, et al. Resuscitation of patients with durable mechanical circulatory support with acutely altered perfusion or cardiac arrest: a scoping review. Resuscitation. 2024;203:110389. doi:10.1016/j.resuscitation.2024.110389",
+    "Allen LA, McIlvennan CK, Thompson JS, Dunlay SM, LaRue SJ, et al. Effectiveness of an intervention supporting shared decision making for destination therapy left ventricular assist device: the DECIDE-LVAD randomized clinical trial. JAMA Intern Med. 2018;178(4):520–9. doi:10.1001/jamainternmed.2017.8713",
+    "Hicks S, Davidson M, Efstathiou N, Guo P. Effectiveness and cost effectiveness of palliative care interventions in people with chronic heart failure and their caregivers: a systematic review. BMC Palliat Care. 2022;21:205. doi:10.1186/s12904-022-01092-2",
+    "Basch E, Deal AM, Dueck AC, Scher HI, Kris MG, Hudis C, et al. Overall survival results of a trial assessing patient-reported outcomes for symptom monitoring during routine cancer treatment. JAMA. 2017;318(2):197–8. doi:10.1001/jama.2017.7156"
+  ],
+  "evidenceGrades": {
+    "5": "Direct RCT or SRMA",
+    "4": "Indirect RCT or SRMA",
+    "3": "Cohort or pilot data",
+    "2": "Bench, animal or case series",
+    "1": "Expert opinion"
+  }
 }
